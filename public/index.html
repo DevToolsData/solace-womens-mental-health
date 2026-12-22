@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solace is a private, trauma-informed mental health sanctuary for women featuring daily emotional check-ins, somatic breathing, hormonal rhythm insights, CBT journaling, mental load triage, and crisis care.">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Solace — Women's Mental Health Sanctuary</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) / Top Header (Mobile) -->
+    <aside class="sidebar" aria-label="Primary sanctuary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+            <rect width="64" height="64" rx="18" fill="#2B5340"/>
+            <path d="M32 14C24.5 22 21 30.5 24.5 39.5C26.5 44.5 29.8 47.8 32 49.5C34.2 47.8 37.5 44.5 39.5 39.5C43 30.5 39.5 22 32 14Z" fill="#FAF7F2"/>
+            <path d="M32 23V49" stroke="#2B5340" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 33C21.5 34.5 25.5 37.5 28 42.5" stroke="#D4826A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M46 33C42.5 34.5 38.5 37.5 36 42.5" stroke="#D4826A" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">Solace</p>
+          <p class="brand-tagline">Women's Mental Health</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main sections">
+        <button type="button" class="nav-btn is-active" data-view="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          </span>
+          <span>Today</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="breathe">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>Breathe &amp; Ground</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="rhythm">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span>Cycle &amp; Rhythm</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="reflect">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
+          <span>Journal &amp; Reframe</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="boundaries">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span>Load &amp; Boundaries</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="support">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </span>
+          <span>Support &amp; Care Plan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>100% private on this device</span>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-open-privacy-screen" aria-label="Activate quick privacy veil">
+            Privacy Veil
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-data-modal">
+            Data &amp; Export
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-mobile-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name-sm">Solace</span>
+        </div>
+
+        <div class="topbar-status" id="topbar-date-label"></div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-soft btn-sm mobile-only" id="btn-mobile-privacy" aria-label="Activate quick privacy veil">
+            Privacy Veil
+          </button>
+          <button type="button" class="btn btn-terracotta btn-sm" data-jump="support">
+            Need Support Now?
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- View 1: Today / Sanctuary Dashboard -->
+        <section id="view-home" class="view is-active" aria-labelledby="home-heading">
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <p class="eyebrow" id="greeting-eyebrow">Good evening</p>
+              <h1 id="home-heading" class="hero-title">A quiet place to check in with yourself.</h1>
+              <p class="hero-subtitle" id="daily-affirmation">
+                You do not have to carry everything perfectly to deserve rest, care, and gentleness today.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" id="btn-focus-checkin">Log Today's Check-In</button>
+                <button type="button" class="btn btn-secondary" data-jump="breathe">60-Second Calm Reset</button>
+                <button type="button" class="btn btn-ghost" id="btn-new-affirmation">New Gentle Reminder</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 240 200" width="220" height="184" fill="none">
+                <circle cx="132" cy="96" r="78" fill="#E8F0EC"/>
+                <circle cx="170" cy="60" r="34" fill="#F8EAE5"/>
+                <path d="M126 172C126 116 144 68 184 36" stroke="#2B5340" stroke-width="3" stroke-linecap="round"/>
+                <path d="M132 134C102 126 86 106 84 82C108 86 126 104 132 134Z" fill="#4A6B5D" fill-opacity="0.88"/>
+                <path d="M144 102C170 96 188 80 198 58C174 58 154 74 144 102Z" fill="#9E472D" fill-opacity="0.72"/>
+                <path d="M128 156C158 150 180 134 192 110C166 112 142 128 128 156Z" fill="#2B5340" fill-opacity="0.82"/>
+                <circle cx="72" cy="144" r="18" fill="#F2EAF2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Quick Emotional Check-In Card -->
+            <article class="card card-elevated span-7" aria-labelledby="checkin-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="checkin-heading" class="card-title">Daily Emotional Check-In</h2>
+                  <p class="card-desc">Notice how your mind and body feel without trying to fix anything first.</p>
+                </div>
+                <span class="pill pill-sage" id="checkin-streak-badge">0 check-ins</span>
+              </div>
+
+              <form id="checkin-form" class="stack-md">
+                <fieldset class="fieldset">
+                  <legend class="field-label">What feelings are present right now? <span class="hint">(choose one or more)</span></legend>
+                  <div class="chip-grid" id="mood-chip-grid" role="group" aria-label="Emotion choices"></div>
+                </fieldset>
+
+                <div class="two-col">
+                  <div class="field">
+                    <label class="field-label" for="energy-range">
+                      Energy Level: <strong id="energy-label">3 / 5 — Steady</strong>
+                    </label>
+                    <input type="range" id="energy-range" name="energy" min="1" max="5" step="1" value="3" class="range-input">
+                    <div class="range-scale" aria-hidden="true">
+                      <span>Depleted</span>
+                      <span>Steady</span>
+                      <span>Vibrant</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="nervous-state">Nervous System State</label>
+                    <select id="nervous-state" name="nervousState" class="select-input">
+                      <option value="regulated">Grounded &amp; Regulated</option>
+                      <option value="tender">Sensitive &amp; Tender</option>
+                      <option value="activated">Activated (Anxious / On Edge)</option>
+                      <option value="overwhelmed">Overloaded (Too Much at Once)</option>
+                      <option value="depleted">Depleted (Low Battery / Foggy)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="two-col">
+                  <div class="field">
+                    <label class="field-label" for="checkin-phase">Cycle / Life-Stage Context <span class="hint">(optional)</span></label>
+                    <select id="checkin-phase" name="phase" class="select-input">
+                      <option value="general">General / Not Tracking</option>
+                      <option value="menstrual">Menstrual Phase</option>
+                      <option value="follicular">Follicular Phase</option>
+                      <option value="ovulatory">Ovulatory Phase</option>
+                      <option value="luteal">Luteal / PMS / PMDD Window</option>
+                      <option value="perimenopause">Perimenopause / Menopause</option>
+                      <option value="postpartum">Postpartum / Matrescence</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="checkin-note">One gentle line about today <span class="hint">(optional)</span></label>
+                    <input type="text" id="checkin-note" name="note" class="text-input" maxlength="160" placeholder="e.g., Slept lightly, taking a slower afternoon...">
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary">Save Check-In</button>
+                  <p class="form-feedback" id="checkin-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+
+            <!-- 7-Day Rhythm & Insights -->
+            <article class="card span-5" aria-labelledby="rhythm-summary-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="rhythm-summary-heading" class="card-title">Recent Emotional Rhythm</h2>
+                  <p class="card-desc">Your last 7 logged check-ins at a glance.</p>
+                </div>
+              </div>
+
+              <div id="mood-chart-container" class="chart-box" aria-label="7-day energy and mood chart"></div>
+              <div id="insight-callout" class="callout callout-sage"></div>
+
+              <div class="recent-checkins-wrap">
+                <h3 class="subheading">Latest Entries</h3>
+                <ul id="recent-checkins-list" class="timeline-list"></ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Pathways -->
+          <section class="section-block" aria-labelledby="pathways-heading">
+            <h2 id="pathways-heading" class="section-title">What would feel most supportive right now?</h2>
+            <div class="pathway-grid">
+              <button type="button" class="pathway-card" data-jump="breathe">
+                <span class="pill pill-sage">2 min</span>
+                <span class="pathway-title">Calm a racing nervous system</span>
+                <span class="pathway-desc">Physiological sigh, 4-7-8 breathing, and 5-4-3-2-1 sensory grounding.</span>
+              </button>
+
+              <button type="button" class="pathway-card" data-jump="rhythm">
+                <span class="pill pill-plum">Hormonal Lens</span>
+                <span class="pathway-title">Understand hormonal mood shifts</span>
+                <span class="pathway-desc">Connect emotions, brain fog, and sleep with cycle, PMDD, postpartum, or perimenopause phases.</span>
+              </button>
+
+              <button type="button" class="pathway-card" data-jump="reflect">
+                <span class="pill pill-terracotta">CBT + Prompts</span>
+                <span class="pathway-title">Untangle self-criticism or guilt</span>
+                <span class="pathway-desc">Reframe perfectionism and write through curated prompts designed for women.</span>
+              </button>
+
+              <button type="button" class="pathway-card" data-jump="boundaries">
+                <span class="pill pill-amber">Practical Relief</span>
+                <span class="pathway-title">Lighten the invisible mental load</span>
+                <span class="pathway-desc">Triage swirling tasks and copy compassionate boundary scripts.</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- View 2: Breathe & Ground -->
+        <section id="view-breathe" class="view" aria-labelledby="breathe-heading" hidden>
+          <div class="view-header">
+            <p class="eyebrow">Somatic &amp; Nervous System Care</p>
+            <h1 id="breathe-heading" class="view-title">Breathe &amp; Ground</h1>
+            <p class="view-subtitle">When emotions run high or your chest feels tight, shifting your breath signals safety directly to your nervous system.</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Breathing Pacer -->
+            <article class="card card-elevated span-7" aria-labelledby="pacer-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="pacer-heading" class="card-title">Guided Breathing Pacer</h2>
+                  <p class="card-desc">Choose a rhythm and follow the expanding circle at your own comfort level.</p>
+                </div>
+                <span class="pill pill-sage" id="breath-cycle-badge">0 cycles completed</span>
+              </div>
+
+              <div class="pattern-tabs" role="radiogroup" aria-label="Breathing technique">
+                <button type="button" class="pattern-btn is-selected" data-pattern="sigh" aria-pressed="true">
+                  <strong>Physiological Sigh</strong>
+                  <span>Fastest anxiety relief (2s + 1s in, 6s out)</span>
+                </button>
+                <button type="button" class="pattern-btn" data-pattern="478" aria-pressed="false">
+                  <strong>4-7-8 Restorative</strong>
+                  <span>Racing thoughts &amp; sleep wind-down</span>
+                </button>
+                <button type="button" class="pattern-btn" data-pattern="box" aria-pressed="false">
+                  <strong>Box Breath (4-4-4-4)</strong>
+                  <span>Steady focus during overwhelm</span>
+                </button>
+                <button type="button" class="pattern-btn" data-pattern="coherent" aria-pressed="false">
+                  <strong>Coherent (5-5)</strong>
+                  <span>Gentle heart-rate balance</span>
+                </button>
+              </div>
+
+              <div class="pacer-stage">
+                <div class="breath-orb-wrap">
+                  <div class="breath-ring" aria-hidden="true"></div>
+                  <div class="breath-orb" id="breath-orb">
+                    <span class="breath-cue" id="breath-cue">Ready</span>
+                    <span class="breath-timer" id="breath-timer">Press Start</span>
+                  </div>
+                </div>
+                <p class="pacer-guidance" id="breath-guidance" aria-live="polite">
+                  Double inhale through the nose, then one long, soft sigh out through the mouth.
+                </p>
+                <div class="pacer-controls">
+                  <button type="button" class="btn btn-primary" id="btn-breath-toggle">Start Breathing</button>
+                  <button type="button" class="btn btn-secondary" id="btn-breath-reset">Reset</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5-4-3-2-1 Sensory Grounding -->
+            <article class="card span-5" aria-labelledby="grounding-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="grounding-heading" class="card-title">5-4-3-2-1 Sensory Grounding</h2>
+                  <p class="card-desc">Gently return to the present moment when feeling panicked, foggy, or disconnected.</p>
+                </div>
+              </div>
+
+              <div id="grounding-steps" class="grounding-list"></div>
+
+              <div class="grounding-footer">
+                <p class="small-note" id="grounding-progress" aria-live="polite">0 of 5 senses anchored</p>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-grounding">Start Fresh</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Somatic Release Micro-Check -->
+          <article class="card section-block" aria-labelledby="somatic-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="somatic-heading" class="card-title">2-Minute Body Tension Check</h2>
+                <p class="card-desc">Tap each area as you notice and soften held tension—no forcing required.</p>
+              </div>
+            </div>
+            <div class="somatic-grid" id="somatic-grid"></div>
+          </article>
+        </section>
+
+        <!-- View 3: Cycle, Hormones & Emotional Rhythm -->
+        <section id="view-rhythm" class="view" aria-labelledby="rhythm-heading" hidden>
+          <div class="view-header">
+            <p class="eyebrow">Hormonal &amp; Life-Stage Awareness</p>
+            <h1 id="rhythm-heading" class="view-title">Cycle &amp; Emotional Rhythm</h1>
+            <p class="view-subtitle">Estrogen, progesterone, sleep, and cortisol deeply shape emotional bandwidth. Naming the biology replaces self-blame with self-compassion.</p>
+          </div>
+
+          <article class="card card-soft section-block-sm" aria-labelledby="mode-selector-heading">
+            <div class="mode-row">
+              <div>
+                <h2 id="mode-selector-heading" class="subheading">Your Current Life-Stage Lens</h2>
+                <p class="card-desc">Personalize the guidance below—change anytime.</p>
+              </div>
+              <div class="segmented-control" id="life-stage-selector" role="group" aria-label="Life stage preference">
+                <button type="button" class="seg-btn is-selected" data-stage="cycle" aria-pressed="true">Menstrual Cycle / PMDD</button>
+                <button type="button" class="seg-btn" data-stage="perimenopause" aria-pressed="false">Perimenopause &amp; Menopause</button>
+                <button type="button" class="seg-btn" data-stage="postpartum" aria-pressed="false">Postpartum &amp; Matrescence</button>
+                <button type="button" class="seg-btn" data-stage="general" aria-pressed="false">General Rhythm</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="dashboard-grid">
+            <!-- Daily Somatic & Hormonal Signal Logger -->
+            <article class="card card-elevated span-6" aria-labelledby="rhythm-log-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="rhythm-log-heading" class="card-title">Log Today's Body &amp; Mood Signals</h2>
+                  <p class="card-desc">Track patterns privately to support yourself—or bring clear notes to an OB-GYN or therapist.</p>
+                </div>
+              </div>
+
+              <form id="rhythm-form" class="stack-md">
+                <div class="field">
+                  <label class="field-label" for="rhythm-phase-select">Phase or Transition Window</label>
+                  <select id="rhythm-phase-select" class="select-input" name="phase">
+                    <option value="menstrual">Menstrual (Days 1–5 — Reset &amp; Rest)</option>
+                    <option value="follicular">Follicular (Rising Energy &amp; Clarity)</option>
+                    <option value="ovulatory">Ovulatory (Peak Connection &amp; Expressiveness)</option>
+                    <option value="luteal">Luteal / PMS / PMDD Window (Heightened Sensitivity)</option>
+                    <option value="perimenopause">Perimenopause / Menopause Fluctuation</option>
+                    <option value="postpartum">Postpartum / Early Motherhood Shift</option>
+                    <option value="general">General Day (No Specific Phase)</option>
+                  </select>
+                </div>
+
+                <fieldset class="fieldset">
+                  <legend class="field-label">Signals Noticed Today</legend>
+                  <div class="chip-grid" id="symptom-chip-grid" role="group" aria-label="Body and emotional signals"></div>
+                </fieldset>
+
+                <div class="field">
+                  <label class="field-label" for="rhythm-support-note">What helped (or what do you need more of)?</label>
+                  <textarea id="rhythm-support-note" class="textarea-input" rows="2" placeholder="e.g., Warm tea, fewer meetings, extra magnesium or early bedtime..."></textarea>
+                </div>
+
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary">Save Rhythm Entry</button>
+                  <p class="form-feedback" id="rhythm-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+
+            <!-- Phase Education Card -->
+            <article class="card span-6" aria-labelledby="phase-guide-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="phase-guide-heading" class="card-title">Compassionate Biology Guide</h2>
+                  <p class="card-desc">Tap a phase or life stage to explore what may be happening beneath the surface.</p>
+                </div>
+              </div>
+
+              <div class="phase-pill-row" id="phase-guide-tabs" role="tablist" aria-label="Phase guides"></div>
+              <div id="phase-guide-content" class="phase-guide-panel" role="tabpanel"></div>
+            </article>
+          </div>
+
+          <!-- Logged Pattern Overview -->
+          <article class="card section-block" aria-labelledby="rhythm-history-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="rhythm-history-heading" class="card-title">Your Pattern Log</h2>
+                <p class="card-desc">Notice recurring clusters of brain fog, sleep shifts, or emotional sensitivity without self-judgment.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-doctor-summary">Copy Doctor / Therapy Summary</button>
+            </div>
+            <div id="rhythm-history-list" class="rhythm-history-grid"></div>
+          </article>
+        </section>
+
+        <!-- View 4: Journal & CBT Reframing -->
+        <section id="view-reflect" class="view" aria-labelledby="reflect-heading" hidden>
+          <div class="view-header">
+            <p class="eyebrow">Self-Compassion &amp; Evidence-Based CBT</p>
+            <h1 id="reflect-heading" class="view-title">Journal &amp; Gentle Reframing</h1>
+            <p class="view-subtitle">Give heavy thoughts a safe place to land—then soften perfectionism and inner criticism with compassionate perspective.</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Guided Reflection Prompts -->
+            <article class="card card-elevated span-6" aria-labelledby="journal-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="journal-heading" class="card-title">Guided Reflection</h2>
+                  <p class="card-desc">Pick a theme that resonates today, or write freely.</p>
+                </div>
+              </div>
+
+              <div class="prompt-theme-row" id="prompt-theme-row" role="group" aria-label="Prompt categories"></div>
+
+              <div class="prompt-box">
+                <p class="prompt-label">Today's Prompt</p>
+                <p class="prompt-text" id="active-prompt-text"></p>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-cycle-prompt">Try Another Prompt</button>
+              </div>
+
+              <form id="journal-form" class="stack-md">
+                <div class="field">
+                  <label class="field-label" for="journal-entry-text">Your Private Reflection</label>
+                  <textarea id="journal-entry-text" class="textarea-input" rows="5" placeholder="Write honestly—no one else sees this unless you choose to export it..." required></textarea>
+                </div>
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary">Save to Private Journal</button>
+                  <p class="form-feedback" id="journal-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+
+            <!-- CBT Thought Reframer -->
+            <article class="card span-6" aria-labelledby="reframe-heading">
+              <div class="card-header">
+                <div>
+                  <h2 id="reframe-heading" class="card-title">Compassionate Thought Reframer</h2>
+                  <p class="card-desc">A 3-step CBT exercise to quiet harsh self-talk and mental spiral loops.</p>
+                </div>
+              </div>
+
+              <form id="reframe-form" class="stack-md">
+                <div class="field">
+                  <label class="field-label" for="reframe-heavy">1. What heavy or critical thought is looping?</label>
+                  <textarea id="reframe-heavy" class="textarea-input" rows="2" placeholder="e.g., I'm letting everyone down because I need to rest tonight." required></textarea>
+                </div>
+
+                <fieldset class="fieldset">
+                  <legend class="field-label">2. Does it sound like any common thinking trap?</legend>
+                  <div class="chip-grid" id="distortion-chip-grid" role="group" aria-label="Thinking traps"></div>
+                </fieldset>
+
+                <div class="field">
+                  <label class="field-label" for="reframe-kind">3. What would you say to a beloved friend feeling this?</label>
+                  <textarea id="reframe-kind" class="textarea-input" rows="3" placeholder="e.g., Rest is not selfishness; I've been holding a lot and my body is asking for care." required></textarea>
+                </div>
+
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary">Save Reframe</button>
+                  <p class="form-feedback" id="reframe-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <!-- Saved Journal & Reframe Archive -->
+          <article class="card section-block" aria-labelledby="archive-heading">
+            <div class="card-header archive-header">
+              <div>
+                <h2 id="archive-heading" class="card-title">Your Reflection Archive</h2>
+                <p class="card-desc">Stored locally in your browser.</p>
+              </div>
+              <div class="archive-search-wrap">
+                <label class="sr-only" for="journal-search">Search reflections</label>
+                <input type="search" id="journal-search" class="text-input search-input" placeholder="Search entries or themes...">
+              </div>
+            </div>
+            <div id="journal-archive-list" class="archive-list"></div>
+          </article>
+        </section>
+
+        <!-- View 5: Mental Load & Gentle Boundaries -->
+        <section id="view-boundaries" class="view" aria-labelledby="boundaries-heading" hidden>
+          <div class="view-header">
+            <p class="eyebrow">Burnout Prevention &amp; Advocacy</p>
+            <h1 id="boundaries-heading" class="view-title">Mental Load &amp; Gentle Boundaries</h1>
+            <p class="view-subtitle">Invisible planning, emotional caretaking, and people-pleasing drain real cognitive energy. Put it on paper—and practice saying no with kindness.</p>
+          </div>
+
+          <!-- Mental Load Triage -->
+          <article class="card card-elevated section-block-sm" aria-labelledby="load-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="load-heading" class="card-title">Mental Load Offload &amp; Triage</h2>
+                <p class="card-desc">Empty what's swirling in your head into one of four compassionate buckets. Aim for no more than 3 items in "Must Do Today".</p>
+              </div>
+              <span class="pill pill-terracotta" id="must-do-counter">0 / 3 essential today</span>
+            </div>
+
+            <form id="load-form" class="load-form-row">
+              <div class="field flex-grow">
+                <label class="field-label" for="load-item-text">What's taking up mental space?</label>
+                <input type="text" id="load-item-text" class="text-input" placeholder="e.g., Schedule pediatrician visit, reply to family thread, prep slides..." required>
+              </div>
+              <div class="field bucket-field">
+                <label class="field-label" for="load-bucket">Place in bucket</label>
+                <select id="load-bucket" class="select-input">
+                  <option value="today">Must Do Today (Max 3)</option>
+                  <option value="wait">Can Gently Wait</option>
+                  <option value="delegate">Ask for Help / Share</option>
+                  <option value="letgo">Let Go With Grace</option>
+                </select>
+              </div>
+              <div class="field submit-field">
+                <span class="field-label sr-only">Add task</span>
+                <button type="submit" class="btn btn-primary">Add to Board</button>
+              </div>
+            </form>
+
+            <div class="bucket-grid" id="bucket-grid"></div>
+          </article>
+
+          <!-- Boundary Scripts -->
+          <section class="section-block" aria-labelledby="scripts-heading">
+            <div class="section-header-row">
+              <div>
+                <h2 id="scripts-heading" class="section-title">Compassionate Boundary Scripts</h2>
+                <p class="card-desc">Warm, clear words you can copy and adapt—without over-apologizing.</p>
+              </div>
+              <div class="segmented-control" id="script-filter-row" role="group" aria-label="Filter boundary scripts"></div>
+            </div>
+            <div id="boundary-scripts-grid" class="scripts-grid"></div>
+          </section>
+        </section>
+
+        <!-- View 6: Support & Personal Care Plan -->
+        <section id="view-support" class="view" aria-labelledby="support-heading" hidden>
+          <div class="view-header">
+            <p class="eyebrow">You Never Have to Carry Crisis Alone</p>
+            <h1 id="support-heading" class="view-title">Immediate Support &amp; Personal Care Plan</h1>
+            <p class="view-subtitle">Solace is a daily wellness companion, not a substitute for clinical care. Real human support is available 24/7—free and confidential.</p>
+          </div>
+
+          <!-- Crisis Support Cards -->
+          <section class="crisis-banner section-block-sm" aria-labelledby="helplines-heading">
+            <div class="crisis-banner-head">
+              <h2 id="helplines-heading" class="card-title">24/7 Confidential Helplines</h2>
+              <p class="card-desc">If you are in immediate physical danger, please call your local emergency number (e.g., 911 in the U.S.).</p>
+            </div>
+
+            <div class="helpline-grid">
+              <article class="helpline-card">
+                <span class="pill pill-terracotta">24/7 Crisis Support (U.S. &amp; Canada)</span>
+                <h3 class="helpline-name">988 Suicide &amp; Crisis Lifeline</h3>
+                <p class="helpline-desc">Free, confidential support for emotional distress, panic, or suicidal thoughts—call or text.</p>
+                <p class="helpline-contact"><strong>Call or Text: 988</strong> &middot; <a href="https://988lifeline.org" target="_blank" rel="noopener noreferrer">988lifeline.org</a></p>
+              </article>
+
+              <article class="helpline-card">
+                <span class="pill pill-plum">Maternal &amp; Postpartum (U.S.)</span>
+                <h3 class="helpline-name">National Maternal Mental Health Hotline</h3>
+                <p class="helpline-desc">24/7 voice &amp; text support for pregnant and postpartum mothers in English and Spanish.</p>
+                <p class="helpline-contact"><strong>Call or Text: 1-833-852-6262</strong> (1-833-TLC-MAMA)</p>
+              </article>
+
+              <article class="helpline-card">
+                <span class="pill pill-sage">Text-Based Support</span>
+                <h3 class="helpline-name">Crisis Text Line</h3>
+                <p class="helpline-desc">Text with a trained crisis counselor anytime when speaking aloud feels too hard.</p>
+                <p class="helpline-contact"><strong>Text HOME to 741741</strong> &middot; <a href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer">crisistextline.org</a></p>
+              </article>
+
+              <article class="helpline-card">
+                <span class="pill pill-amber">Safety &amp; Relationships (U.S.)</span>
+                <h3 class="helpline-name">National Domestic Violence Hotline</h3>
+                <p class="helpline-desc">24/7 confidential safety planning, advocacy, and emotional support.</p>
+                <p class="helpline-contact"><strong>Call 1-800-799-7233</strong> or text <strong>START to 88788</strong></p>
+              </article>
+
+              <article class="helpline-card">
+                <span class="pill pill-plum">Perinatal Peer &amp; Clinical Care</span>
+                <h3 class="helpline-name">Postpartum Support International (PSI)</h3>
+                <p class="helpline-desc">Provider directory, peer support groups, and helpline for postpartum depression &amp; anxiety.</p>
+                <p class="helpline-contact"><strong>Call/Text: 1-800-944-4773</strong> &middot; <a href="https://www.postpartum.net" target="_blank" rel="noopener noreferrer">postpartum.net</a></p>
+              </article>
+
+              <article class="helpline-card">
+                <span class="pill pill-sage">Worldwide Directory</span>
+                <h3 class="helpline-name">Find A Helpline (Global)</h3>
+                <p class="helpline-desc">Free, confidential local mental health helplines in 130+ countries.</p>
+                <p class="helpline-contact"><a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a></p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Personal Care & Safety Plan -->
+          <article class="card card-elevated" aria-labelledby="careplan-heading">
+            <div class="card-header">
+              <div>
+                <h2 id="careplan-heading" class="card-title">My Personal Care &amp; Hard-Day Plan</h2>
+                <p class="card-desc">Fill this out on a calmer day so your future self has a gentle map when overwhelm hits.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-visit-summary">Download Visit Summary (.txt)</button>
+            </div>
+
+            <form id="careplan-form" class="careplan-grid">
+              <div class="field">
+                <label class="field-label" for="cp-signals">Early signs that I'm running on empty</label>
+                <textarea id="cp-signals" class="textarea-input" rows="3" placeholder="e.g., Tight jaw, crying easily, skipping lunch, withdrawing from texts..."></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="cp-anchors">Small things that reliably soothe me</label>
+                <textarea id="cp-anchors" class="textarea-input" rows="3" placeholder="e.g., Warm shower, stepping outside barefoot, physiological sigh, cozy playlist..."></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="cp-people">Trusted people I can text (even just an emoji)</label>
+                <textarea id="cp-people" class="textarea-input" rows="3" placeholder="e.g., Maya (sister) — send a leaf emoji if I need company without explaining..."></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="cp-professionals">My care team (Therapist, OB-GYN, PCP)</label>
+                <textarea id="cp-professionals" class="textarea-input" rows="3" placeholder="Names, clinic portal links, or office numbers for quick access..."></textarea>
+              </div>
+
+              <div class="form-footer span-full">
+                <button type="submit" class="btn btn-primary">Save Personal Care Plan</button>
+                <p class="form-feedback" id="careplan-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p><strong>Solace</strong> &middot; Private, browser-local mental health support for women. Not a medical device or emergency service.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn is-active" data-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>Today</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="breathe">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+      <span>Breathe</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="rhythm">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>Rhythm</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="reflect">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Reflect</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="boundaries">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Load</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="support">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Care</span>
+    </button>
+  </nav>
+
+  <!-- Privacy Veil Overlay -->
+  <div id="privacy-veil" class="privacy-veil" role="dialog" aria-modal="true" aria-labelledby="veil-title" hidden>
+    <div class="veil-card">
+      <p class="eyebrow">Ambient Reading Notes</p>
+      <h2 id="veil-title" class="view-title">Botanical Tea &amp; Evening Recipes</h2>
+      <p class="card-desc">Chamomile, lemon balm, and warm oat milk steeped for 6 minutes with a touch of honey and cinnamon.</p>
+      <p class="small-note">Your Solace session is safely paused underneath. Press Return or Escape whenever you have privacy again.</p>
+      <button type="button" class="btn btn-primary" id="btn-close-privacy-veil">Return to Solace</button>
+    </div>
+  </div>
+
+  <!-- Data & Privacy Modal -->
+  <div id="data-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="data-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="data-modal-title" class="card-title">Your Data &amp; Privacy</h2>
+        <button type="button" class="icon-close-btn" id="btn-close-data-modal" aria-label="Close data and privacy dialog">&times;</button>
+      </div>
+      <p class="card-desc">
+        Everything you write in Solace stays exclusively in your browser's local storage. Nothing is transmitted to any external server.
+      </p>
+
+      <div class="modal-actions-stack">
+        <button type="button" class="btn btn-primary" id="btn-export-json">Download Full Backup (.json)</button>
+        <label class="btn btn-secondary file-btn" for="input-import-json">
+          Restore From Backup (.json)
+          <input type="file" id="input-import-json" accept="application/json" class="sr-only">
+        </label>
+        <button type="button" class="btn btn-danger-outline" id="btn-clear-all-data">Erase All Local Data</button>
+      </div>
+      <p class="form-feedback" id="data-modal-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

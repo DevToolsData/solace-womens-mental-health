@@ -1,0 +1,13 @@
+{
+  "name": "solace-womens-mental-health",
+  "version": "1.0.0",
+  "description": "Solace — A private, accessible web app for women's mental health, nervous system care, hormonal rhythm tracking, CBT journaling, and boundary support.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
