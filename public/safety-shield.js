@@ -199,7 +199,7 @@ export function initSafetyShield({
 
   const originalTitle = doc ? doc.title : '';
   const faviconLink = doc ? getOrCreateFaviconLink(doc) : null;
-  const originalFaviconHref = faviconLink ? faviconLink.getAttribute('href') || '/favicon.svg' : '/favicon.svg';
+  const originalFaviconHref = faviconLink ? faviconLink.getAttribute('href') || './favicon.svg' : './favicon.svg';
 
   function swapTabIdentity(preset) {
     if (!doc) return;
