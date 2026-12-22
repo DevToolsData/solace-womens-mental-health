@@ -6,8 +6,9 @@
   <meta name="description" content="Solace is a private, trauma-informed mental health sanctuary for women featuring daily emotional check-ins, somatic breathing, hormonal rhythm insights, CBT journaling, mental load triage, and crisis care.">
   <meta name="theme-color" content="#FAF7F2">
   <title>Solace — Women's Mental Health Sanctuary</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-safety.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -81,11 +82,17 @@
           <span>100% private on this device</span>
         </div>
         <div class="sidebar-actions">
-          <button type="button" class="btn btn-soft btn-sm" id="btn-open-privacy-screen" aria-label="Activate quick privacy veil">
-            Privacy Veil
+          <button type="button" class="btn btn-terracotta btn-sm btn-quick-exit" id="btn-sidebar-quick-exit" data-quick-exit aria-label="Quick Exit (or press Shift 3 times)" title="Quick Exit (press Shift 3 times anywhere)">
+            Quick Exit
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-data-modal">
-            Data &amp; Export
+          <button type="button" class="btn btn-soft btn-sm" id="btn-open-privacy-screen" data-toggle-disguise aria-label="Activate cover screen disguise">
+            Cover Screen
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-sidebar-theme" data-toggle-theme aria-pressed="false" aria-label="Toggle evening low-glare theme">
+            <span data-theme-label>Evening</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-data-modal" data-open-privacy aria-label="Open privacy and data controls">
+            Data &amp; Privacy
           </button>
         </div>
       </div>
@@ -102,11 +109,20 @@
         <div class="topbar-status" id="topbar-date-label"></div>
 
         <div class="topbar-actions">
-          <button type="button" class="btn btn-soft btn-sm mobile-only" id="btn-mobile-privacy" aria-label="Activate quick privacy veil">
-            Privacy Veil
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-topbar-theme" data-toggle-theme aria-pressed="false" aria-label="Toggle evening low-glare theme">
+            <span data-theme-label>Evening</span>
           </button>
-          <button type="button" class="btn btn-terracotta btn-sm" data-jump="support">
-            Need Support Now?
+          <button type="button" class="btn btn-soft btn-sm" id="btn-mobile-privacy" data-toggle-disguise aria-label="Activate cover screen disguise">
+            Cover
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm mobile-only" id="btn-mobile-data" data-open-privacy aria-label="Open privacy and data controls">
+            Privacy
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-jump="support">
+            Support
+          </button>
+          <button type="button" class="btn btn-terracotta btn-sm btn-quick-exit" id="btn-topbar-quick-exit" data-quick-exit aria-label="Quick Exit (or press Shift 3 times)" title="Quick Exit (press Shift 3 times anywhere)">
+            Quick Exit
           </button>
         </div>
       </header>
@@ -139,6 +155,8 @@
               </svg>
             </div>
           </div>
+
+          <section id="solace-armor-checkin" class="safety-slot" aria-label="Set down the armor"></section>
 
           <div class="dashboard-grid">
             <!-- Quick Emotional Check-In Card -->
@@ -267,6 +285,8 @@
             <p class="view-subtitle">When emotions run high or your chest feels tight, shifting your breath signals safety directly to your nervous system.</p>
           </div>
 
+          <section id="solace-acute-reset" class="safety-slot" aria-label="Post-incident acute reset"></section>
+
           <div class="dashboard-grid">
             <!-- Breathing Pacer -->
             <article class="card card-elevated span-7" aria-labelledby="pacer-heading">
@@ -278,7 +298,7 @@
                 <span class="pill pill-sage" id="breath-cycle-badge">0 cycles completed</span>
               </div>
 
-              <div class="pattern-tabs" role="radiogroup" aria-label="Breathing technique">
+              <div class="pattern-tabs" role="group" aria-label="Breathing technique">
                 <button type="button" class="pattern-btn is-selected" data-pattern="sigh" aria-pressed="true">
                   <strong>Physiological Sigh</strong>
                   <span>Fastest anxiety relief (2s + 1s in, 6s out)</span>
@@ -444,6 +464,8 @@
             <p class="view-subtitle">Give heavy thoughts a safe place to land—then soften perfectionism and inner criticism with compassionate perspective.</p>
           </div>
 
+          <section id="solace-reality-anchor" class="safety-slot" aria-label="Reality anchor log and pattern decoder"></section>
+
           <div class="dashboard-grid">
             <!-- Guided Reflection Prompts -->
             <article class="card card-elevated span-6" aria-labelledby="journal-heading">
@@ -564,6 +586,8 @@
             <div class="bucket-grid" id="bucket-grid"></div>
           </article>
 
+          <section id="solace-safety-scripts" class="safety-slot" aria-label="Safety-tiered boundary scripts"></section>
+
           <!-- Boundary Scripts -->
           <section class="section-block" aria-labelledby="scripts-heading">
             <div class="section-header-row">
@@ -597,35 +621,35 @@
                 <span class="pill pill-terracotta">24/7 Crisis Support (U.S. &amp; Canada)</span>
                 <h3 class="helpline-name">988 Suicide &amp; Crisis Lifeline</h3>
                 <p class="helpline-desc">Free, confidential support for emotional distress, panic, or suicidal thoughts—call or text.</p>
-                <p class="helpline-contact"><strong>Call or Text: 988</strong> &middot; <a href="https://988lifeline.org" target="_blank" rel="noopener noreferrer">988lifeline.org</a></p>
+                <p class="helpline-contact"><a href="tel:988"><strong>Call 988</strong></a> &middot; <a href="sms:988"><strong>Text 988</strong></a> &middot; <a href="https://988lifeline.org" target="_blank" rel="noopener noreferrer">988lifeline.org</a></p>
               </article>
 
               <article class="helpline-card">
                 <span class="pill pill-plum">Maternal &amp; Postpartum (U.S.)</span>
                 <h3 class="helpline-name">National Maternal Mental Health Hotline</h3>
                 <p class="helpline-desc">24/7 voice &amp; text support for pregnant and postpartum mothers in English and Spanish.</p>
-                <p class="helpline-contact"><strong>Call or Text: 1-833-852-6262</strong> (1-833-TLC-MAMA)</p>
+                <p class="helpline-contact"><a href="tel:18338526262"><strong>Call 1-833-852-6262</strong></a> &middot; <a href="sms:18338526262"><strong>Text</strong></a> (1-833-TLC-MAMA)</p>
               </article>
 
               <article class="helpline-card">
                 <span class="pill pill-sage">Text-Based Support</span>
                 <h3 class="helpline-name">Crisis Text Line</h3>
                 <p class="helpline-desc">Text with a trained crisis counselor anytime when speaking aloud feels too hard.</p>
-                <p class="helpline-contact"><strong>Text HOME to 741741</strong> &middot; <a href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer">crisistextline.org</a></p>
+                <p class="helpline-contact"><a href="sms:741741?&amp;body=HOME"><strong>Text HOME to 741741</strong></a> &middot; <a href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer">crisistextline.org</a></p>
               </article>
 
               <article class="helpline-card">
                 <span class="pill pill-amber">Safety &amp; Relationships (U.S.)</span>
                 <h3 class="helpline-name">National Domestic Violence Hotline</h3>
                 <p class="helpline-desc">24/7 confidential safety planning, advocacy, and emotional support.</p>
-                <p class="helpline-contact"><strong>Call 1-800-799-7233</strong> or text <strong>START to 88788</strong></p>
+                <p class="helpline-contact"><a href="tel:18007997233"><strong>Call 1-800-799-7233</strong></a> &middot; <a href="sms:88788?&amp;body=START"><strong>Text START to 88788</strong></a></p>
               </article>
 
               <article class="helpline-card">
                 <span class="pill pill-plum">Perinatal Peer &amp; Clinical Care</span>
                 <h3 class="helpline-name">Postpartum Support International (PSI)</h3>
                 <p class="helpline-desc">Provider directory, peer support groups, and helpline for postpartum depression &amp; anxiety.</p>
-                <p class="helpline-contact"><strong>Call/Text: 1-800-944-4773</strong> &middot; <a href="https://www.postpartum.net" target="_blank" rel="noopener noreferrer">postpartum.net</a></p>
+                <p class="helpline-contact"><a href="tel:18009444773"><strong>Call 1-800-944-4773</strong></a> &middot; <a href="sms:18009444773"><strong>Text</strong></a> &middot; <a href="https://www.postpartum.net" target="_blank" rel="noopener noreferrer">postpartum.net</a></p>
               </article>
 
               <article class="helpline-card">
@@ -636,6 +660,8 @@
               </article>
             </div>
           </section>
+
+          <section id="solace-safety-hub" class="safety-slot" aria-label="Digital hygiene, safety plan, and regional support"></section>
 
           <!-- Personal Care & Safety Plan -->
           <article class="card card-elevated" aria-labelledby="careplan-heading">
@@ -711,14 +737,20 @@
     </button>
   </nav>
 
-  <!-- Privacy Veil Overlay -->
+  <!-- Neutral Cover Screen / Disguise Overlay (zero mention of Solace) -->
   <div id="privacy-veil" class="privacy-veil" role="dialog" aria-modal="true" aria-labelledby="veil-title" hidden>
     <div class="veil-card">
-      <p class="eyebrow">Ambient Reading Notes</p>
-      <h2 id="veil-title" class="view-title">Botanical Tea &amp; Evening Recipes</h2>
-      <p class="card-desc">Chamomile, lemon balm, and warm oat milk steeped for 6 minutes with a touch of honey and cinnamon.</p>
-      <p class="small-note">Your Solace session is safely paused underneath. Press Return or Escape whenever you have privacy again.</p>
-      <button type="button" class="btn btn-primary" id="btn-close-privacy-veil">Return to Solace</button>
+      <p class="eyebrow" id="veil-eyebrow">Draft Notes</p>
+      <h2 id="veil-title" class="view-title">Reading Notes — Draft</h2>
+      <p class="card-desc" id="veil-subtext">Outline for weekly reading list, errands, and tea infusions.</p>
+      <ul class="veil-lines" id="veil-lines">
+        <li>Steep chamomile and lemon balm for 6 minutes with warm oat milk and a pinch of cinnamon.</li>
+        <li>Pick up library holds before Friday afternoon and review chapter 4 notes.</li>
+        <li>Check local weekend forecast before planning Saturday walk.</li>
+      </ul>
+      <div class="veil-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-close-privacy-veil" data-toggle-disguise>Close Notes</button>
+      </div>
     </div>
   </div>
 
@@ -729,9 +761,24 @@
         <h2 id="data-modal-title" class="card-title">Your Data &amp; Privacy</h2>
         <button type="button" class="icon-close-btn" id="btn-close-data-modal" aria-label="Close data and privacy dialog">&times;</button>
       </div>
-      <p class="card-desc">
-        Everything you write in Solace stays exclusively in your browser's local storage. Nothing is transmitted to any external server.
-      </p>
+
+      <div class="privacy-disclosure">
+        <p class="card-desc">
+          <strong>Local-only storage:</strong> Your entries stay in this browser's local storage with zero accounts and zero external transmission.
+        </p>
+        <p class="small-note">
+          <strong>Quick Exit shortcut:</strong> Press <kbd>Shift</kbd> 3 times quickly anywhere on the page to leave immediately.
+        </p>
+        <p class="small-note">
+          <strong>Honest privacy note:</strong> Web apps cannot clear your browser's global history/URL autocomplete or detect device-level spyware or stalkerware. If someone may monitor this device, consider private browsing or review our
+          <button type="button" class="inline-link-btn" id="btn-jump-digital-hygiene">Safety-Timed Digital Hygiene checklist</button>.
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="disguise-preset-select">Cover Screen &amp; Quick Exit Preset</label>
+        <select id="disguise-preset-select" class="select-input"></select>
+      </div>
 
       <div class="modal-actions-stack">
         <button type="button" class="btn btn-primary" id="btn-export-json">Download Full Backup (.json)</button>
@@ -739,11 +786,24 @@
           Restore From Backup (.json)
           <input type="file" id="input-import-json" accept="application/json" class="sr-only">
         </label>
-        <button type="button" class="btn btn-danger-outline" id="btn-clear-all-data">Erase All Local Data</button>
+        <button type="button" class="btn btn-danger-outline" id="btn-clear-all-data" aria-expanded="false" aria-controls="erase-confirm-panel">Erase All Local Data</button>
       </div>
+
+      <div id="erase-confirm-panel" class="erase-confirm-panel" hidden>
+        <p class="small-note"><strong>Are you sure?</strong> This permanently removes all check-ins, journals, incident logs, safety plans, and local settings from this browser.</p>
+        <div class="erase-confirm-actions">
+          <button type="button" class="btn btn-terracotta btn-sm" id="btn-confirm-erase">Yes, Erase Everything</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-confirm-erase-exit">Erase Everything &amp; Quick Exit</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-cancel-erase">Cancel</button>
+        </div>
+      </div>
+
       <p class="form-feedback" id="data-modal-feedback" role="status" aria-live="polite"></p>
     </div>
   </div>
+
+  <!-- Screen Reader Live Announcer -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Toast Live Region -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

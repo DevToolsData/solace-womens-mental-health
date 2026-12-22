@@ -28,6 +28,17 @@
   --amber-soft: #FBF1DF;
   --amber-ink: #6B4408;
 
+  --topbar-bg: rgba(250, 247, 242, 0.92);
+  --hero-bg: linear-gradient(135deg, #FFFFFF 0%, #F4EFE6 100%);
+  --crisis-bg: linear-gradient(135deg, #FBF4F1 0%, #F4EFE6 100%);
+  --btn-soft-hover: #EAE1D3;
+  --veil-bg: #F4F1EA;
+  --modal-backdrop-bg: rgba(31, 39, 34, 0.55);
+  --orb-bg: radial-gradient(circle at 35% 30%, #4A7A62 0%, #2B5340 100%);
+  --orb-hold-bg: radial-gradient(circle at 35% 30%, #7C567B 0%, #644163 100%);
+  --orb-exhale-bg: radial-gradient(circle at 35% 30%, #3E6B55 0%, #254837 100%);
+  --orb-ring: rgba(43, 83, 64, 0.28);
+
   --shadow-sm: 0 2px 8px rgba(31, 39, 34, 0.05);
   --shadow-md: 0 10px 30px rgba(31, 39, 34, 0.07);
   --shadow-lg: 0 20px 50px rgba(31, 39, 34, 0.14);
@@ -253,7 +264,7 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 32px;
-  background: rgba(250, 247, 242, 0.92);
+  background: var(--topbar-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -286,11 +297,14 @@ textarea {
 
 .topbar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-.mobile-only {
+.mobile-only,
+.btn.mobile-only {
   display: none;
 }
 
@@ -360,7 +374,7 @@ textarea {
 
 /* Hero Banner */
 .hero-banner {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE6 100%);
+  background: var(--hero-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px 32px;
@@ -396,6 +410,11 @@ textarea {
 
 .hero-art {
   flex-shrink: 0;
+}
+
+.safety-slot:not(:empty) {
+  margin-top: 22px;
+  margin-bottom: 24px;
 }
 
 /* Grid System */
@@ -499,7 +518,7 @@ textarea {
 }
 
 .btn-soft:hover {
-  background: #EAE1D3;
+  background: var(--btn-soft-hover);
 }
 
 .btn-ghost {
@@ -844,14 +863,14 @@ textarea {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px dashed rgba(43, 83, 64, 0.28);
+  border: 2px dashed var(--orb-ring);
 }
 
 .breath-orb {
   width: 146px;
   height: 146px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #4A7A62 0%, #2B5340 100%);
+  background: var(--orb-bg);
   color: var(--text-inverse);
   display: flex;
   flex-direction: column;
@@ -861,7 +880,7 @@ textarea {
   padding: 14px;
   box-shadow: 0 12px 30px rgba(43, 83, 64, 0.24);
   transform: scale(1);
-  transition: transform 0.9s ease-in-out, background 0.6s ease;
+  transition: transform var(--orb-dur, 0.9s) ease-in-out, background 0.6s ease;
 }
 
 .breath-orb.phase-inhale {
@@ -874,12 +893,12 @@ textarea {
 
 .breath-orb.phase-hold {
   transform: scale(1.4);
-  background: radial-gradient(circle at 35% 30%, #7C567B 0%, #644163 100%);
+  background: var(--orb-hold-bg);
 }
 
 .breath-orb.phase-exhale {
   transform: scale(0.92);
-  background: radial-gradient(circle at 35% 30%, #3E6B55 0%, #254837 100%);
+  background: var(--orb-exhale-bg);
 }
 
 .breath-cue {
@@ -1313,7 +1332,7 @@ textarea {
 
 /* Support & Helplines */
 .crisis-banner {
-  background: linear-gradient(135deg, #FBF4F1 0%, #F4EFE6 100%);
+  background: var(--crisis-bg);
   border: 1px solid rgba(158, 71, 45, 0.3);
   border-radius: var(--radius-lg);
   padding: 24px;
@@ -1380,12 +1399,93 @@ textarea {
 .privacy-veil {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: #F4F1EA;
+  z-index: 400;
+  background: var(--veil-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+}
+
+.veil-lines,
+.veil-notes-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.veil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.privacy-disclosure {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy-disclosure kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.inline-link-btn {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inline-link-btn:hover {
+  color: var(--sage-hover);
+}
+
+.erase-confirm-panel {
+  border: 1px solid var(--terracotta);
+  background: var(--terracotta-soft);
+  color: var(--terracotta-ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.erase-confirm-panel[hidden] {
+  display: none;
+}
+
+.erase-confirm-panel .small-note {
+  color: var(--terracotta-ink);
+}
+
+.erase-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .privacy-veil[hidden],
@@ -1411,7 +1511,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: rgba(31, 39, 34, 0.55);
+  background: var(--modal-backdrop-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1420,8 +1520,11 @@ textarea {
 
 .modal-card {
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px;
   box-shadow: var(--shadow-lg);
@@ -1509,7 +1612,8 @@ textarea {
   }
 
   .topbar-mobile-brand,
-  .mobile-only {
+  .mobile-only,
+  .btn.mobile-only {
     display: inline-flex;
   }
 
@@ -1588,9 +1692,19 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
   .topbar .btn-sm {
-    padding: 6px 11px;
-    font-size: 0.78rem;
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
     white-space: nowrap;
   }
 
@@ -1609,5 +1723,7 @@ textarea {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   Solace — Evening / Low-Glare Theme, Always-On Safety Shield,
+   and Trauma-Informed Safety Feature Panels
+   Loaded after styles.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Evening / Low-Glare Theme (WCAG AA/AAA Contrast Verified)
+   -------------------------------------------------------------------------- */
+:root[data-theme="evening"] {
+  color-scheme: dark;
+
+  --bg: #1b171c;
+  --bg-soft: #252028;
+  --surface: #252028;
+  --surface-tint: #2f2832;
+  --border: #433949;
+  --border-strong: #5a4d62;
+
+  --text: #f3ece6;
+  --text-muted: #c8beca;
+  --text-inverse: #1b171c;
+
+  --sage: #8ab89f;
+  --sage-hover: #a0c9b2;
+  --sage-soft: #23332c;
+  --sage-ink: #bde0cc;
+
+  --terracotta: #df8c72;
+  --terracotta-hover: #eb9f87;
+  --terracotta-soft: #3a2422;
+  --terracotta-ink: #f4bda9;
+
+  --plum: #c49ec7;
+  --plum-soft: #332437;
+  --plum-ink: #e0c4e2;
+
+  --amber-soft: #3a2e1d;
+  --amber-ink: #f3d094;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.5);
+}
+
+/* Override hardcoded light-mode surfaces from styles.css in Evening Theme */
+:root[data-theme="evening"] .topbar {
+  background: rgba(27, 23, 28, 0.94);
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="evening"] .hero-banner {
+  background: linear-gradient(135deg, #252028 0%, #2f2832 100%);
+}
+
+:root[data-theme="evening"] .crisis-banner {
+  background: linear-gradient(135deg, #312126 0%, #28212c 100%);
+  border-color: rgba(223, 140, 114, 0.36);
+}
+
+:root[data-theme="evening"] .btn-soft:hover {
+  background: #38303d;
+}
+
+:root[data-theme="evening"] .nav-btn.is-active {
+  border-color: rgba(138, 184, 159, 0.34);
+}
+
+:root[data-theme="evening"] .text-input:focus,
+:root[data-theme="evening"] .select-input:focus,
+:root[data-theme="evening"] .textarea-input:focus {
+  box-shadow: 0 0 0 3px rgba(138, 184, 159, 0.24);
+}
+
+:root[data-theme="evening"] .prompt-box {
+  border-color: rgba(223, 140, 114, 0.32);
+}
+
+:root[data-theme="evening"] .grounding-card.is-done {
+  border-color: rgba(138, 184, 159, 0.42);
+}
+
+:root[data-theme="evening"] .breath-ring {
+  border-color: rgba(138, 184, 159, 0.36);
+}
+
+:root[data-theme="evening"] .breath-orb {
+  background: radial-gradient(circle at 35% 30%, #3d6b54 0%, #244535 100%);
+  color: #f3ece6;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="evening"] .breath-orb.phase-hold {
+  background: radial-gradient(circle at 35% 30%, #6d4c70 0%, #4a314d 100%);
+}
+
+:root[data-theme="evening"] .breath-orb.phase-exhale {
+  background: radial-gradient(circle at 35% 30%, #345c48 0%, #1e3a2d 100%);
+}
+
+:root[data-theme="evening"] .privacy-veil {
+  background: #1b171c;
+}
+
+:root[data-theme="evening"] .modal-backdrop {
+  background: rgba(10, 8, 12, 0.72);
+}
+
+:root[data-theme="evening"] .toast {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  border: 1px solid rgba(138, 184, 159, 0.4);
+}
+
+:root[data-theme="evening"] .icon-close-btn {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   2. Always-On Safety Shield (Quick Exit, Disguise Cover, Theme Toggle)
+   -------------------------------------------------------------------------- */
+[data-quick-exit],
+.btn-quick-exit {
+  background: var(--terracotta);
+  color: var(--text-inverse);
+  border: 2px solid var(--terracotta-hover);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-quick-exit]:hover,
+.btn-quick-exit:hover {
+  background: var(--terracotta-hover);
+  border-color: var(--terracotta-hover);
+}
+
+[data-quick-exit]:focus-visible,
+.btn-quick-exit:focus-visible {
+  outline: 3px solid var(--terracotta-ink);
+  outline-offset: 2px;
+}
+
+[data-toggle-theme][aria-pressed="true"] {
+  background: var(--plum-soft);
+  color: var(--plum-ink);
+  border-color: var(--plum);
+}
+
+[data-toggle-disguise] {
+  white-space: nowrap;
+}
+
+/* Instant Opaque Neutral Quick-Exit Blanking Cover (<16ms visual mask) */
+#quick-exit-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #f5f4f0;
+  color: #242926;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+#quick-exit-shield[hidden] {
+  display: none !important;
+}
+
+/* Neutral Privacy Veil / Cover Screen */
+#privacy-veil {
+  background: var(--bg);
+}
+
+#privacy-veil .veil-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.veil-lines,
+.veil-notes-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.veil-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Privacy Disclosure & Two-Step Wipe inside Data Modal */
+.privacy-disclosure-box {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border: 1px solid rgba(158, 71, 45, 0.25);
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.wipe-confirm-box {
+  background: var(--terracotta-soft);
+  color: var(--terracotta-ink);
+  border: 1px solid rgba(158, 71, 45, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Mobile & Topbar Safety Action Strip */
+.topbar-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   3. Shared Safety Feature Layout & Tabs
+   -------------------------------------------------------------------------- */
+.safety-slot {
+  margin-top: 24px;
+}
+
+.safety-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.safety-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.safety-tab {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.safety-tab:hover {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.safety-tab.is-active {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--text-inverse);
+}
+
+.safety-tabpanel[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Panel 1 — "Something Just Happened" Launcher & "Set Down the Armor"
+   -------------------------------------------------------------------------- */
+.armor-hero-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--terracotta-soft);
+  border: 1px solid rgba(158, 71, 45, 0.28);
+  border-left: 5px solid var(--terracotta);
+}
+
+.armor-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 660px;
+}
+
+.armor-hero-copy .card-desc {
+  color: var(--text);
+}
+
+.armor-prompt-box {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.armor-prompt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.armor-prompt-text {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.armor-history-wrap {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.armor-history-wrap:empty {
+  display: none;
+}
+
+.armor-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Panel 2 — 90-Second Acute Somatic Reset
+   -------------------------------------------------------------------------- */
+.acute-validation-banner {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-left: 4px solid var(--terracotta);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acute-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.acute-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.acute-step-pill.is-active {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage-ink);
+  font-weight: 600;
+}
+
+.acute-pill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.acute-step-pill.is-active .acute-pill-num {
+  background: var(--sage);
+  color: var(--text-inverse);
+}
+
+.acute-stage {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.acute-timer-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.acute-timer-ring {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 3px solid var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.acute-timer-ring.is-running {
+  animation: solaceGentlePulse 4s ease-in-out infinite;
+}
+
+@keyframes solaceGentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.acute-timer-value {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.acute-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.acute-progress-fill {
+  height: 100%;
+  background: var(--sage);
+  border-radius: var(--radius-pill);
+  transition: width 0.35s ease;
+}
+
+.acute-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acute-step-title {
+  font-size: 1.25rem;
+}
+
+.acute-step-cue {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.acute-step-action {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.acute-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.acute-post-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acute-post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.acute-post-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  min-height: 92px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.acute-post-card:hover {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.acute-post-card strong {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.acute-post-card span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.acute-rest-card {
+  margin-bottom: 0;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Panel 3 — Reality-Anchor Vault & Pattern Decoder
+   -------------------------------------------------------------------------- */
+.vault-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.vault-status-info,
+.vault-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.vault-pass-setup {
+  background: var(--plum-soft);
+  border: 1px solid rgba(100, 65, 99, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-pass-setup[hidden] {
+  display: none;
+}
+
+.vault-lock-panel {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.vault-pass-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-forgot-wrap {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vault-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vault-facts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.vault-evidence-tip {
+  margin-top: 4px;
+  padding: 8px 10px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-radius: 8px;
+}
+
+.vault-private-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--plum-soft);
+  border: 1px dashed var(--plum);
+  border-radius: var(--radius-sm);
+}
+
+.vault-private-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vault-export-bar {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.vault-export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.vault-confirm-wipe {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--terracotta-soft);
+  border: 1px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+}
+
+.vault-entries-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-entry-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vault-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vault-entry-facts {
+  font-size: 0.94rem;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.vault-entry-private {
+  padding: 10px 12px;
+  background: var(--plum-soft);
+  color: var(--plum-ink);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+/* Pattern Decoder Content-Warning Curtain & Detail */
+.decoder-curtain {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.decoder-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.decoder-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.decoder-detail-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.decoder-cw {
+  padding: 8px 12px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-radius: 8px;
+}
+
+.decoder-summary {
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.decoder-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.decoder-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.decoder-box h4,
+.decoder-next-steps h4 {
+  font-size: 0.96rem;
+  margin-bottom: 8px;
+}
+
+.decoder-box ul,
+.decoder-next-steps ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.decoder-reality-anchor {
+  margin-bottom: 0;
+}
+
+.decoder-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Panel 4 — Safety-Tiered Boundary & Script Studio
+   -------------------------------------------------------------------------- */
+.safety-script-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.script-safety-note {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-left: 3px solid var(--terracotta);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.safety-script-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.custom-script-details {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  padding: 14px 16px;
+}
+
+.custom-script-summary {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.04rem;
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.custom-script-form {
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Panel 5 — Digital Hygiene, Personal Safety Plan & Regional Crisis Hub
+   -------------------------------------------------------------------------- */
+.hygiene-intro {
+  margin-bottom: 14px;
+}
+
+.hygiene-audits-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hygiene-audit {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  overflow: hidden;
+}
+
+.hygiene-audit-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  min-height: 52px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.hygiene-audit-summary::-webkit-details-marker {
+  display: none;
+}
+
+.hygiene-audit-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.hygiene-audit-body {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.safety-timing-warning {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border: 1px solid rgba(158, 71, 45, 0.32);
+  border-left: 5px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hygiene-items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hygiene-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.hygiene-item-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.hygiene-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.92rem;
+}
+
+/* Personal Safety Plan Builder */
+.safety-plan-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.safety-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.autosave-indicator {
+  font-size: 0.84rem;
+  color: var(--sage-ink);
+  font-weight: 600;
+}
+
+.safety-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Regional Crisis & Takedown Hub */
+.takedown-highlight {
+  background: var(--terracotta-soft);
+  border: 1px solid rgba(158, 71, 45, 0.3);
+  border-left: 5px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.takedown-highlight > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 640px;
+}
+
+.takedown-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crisis-region-tabs {
+  margin-bottom: 16px;
+}
+
+.regional-resource-card {
+  gap: 10px;
+}
+
+.regional-meta-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.regional-focus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.crisis-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.crisis-action-btn {
+  text-decoration: none;
+  flex: 1 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .acute-stage,
+  .decoder-columns,
+  .safety-plan-grid,
+  .acute-post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acute-timer-visual {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .acute-timer-ring {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+  }
+
+  .acute-timer-value {
+    font-size: 1.35rem;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .armor-hero-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vault-status-bar,
+  .safety-plan-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Reduced Motion Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .acute-timer-ring.is-running {
+    animation: none !important;
+  }
+
+  .acute-progress-fill,
+  .safety-tab,
+  .acute-step-pill,
+  .acute-post-card {
+    transition: none !important;
+  }
+
+  .btn:active,
+  .pathway-card:hover {
+    transform: none !important;
+  }
+}

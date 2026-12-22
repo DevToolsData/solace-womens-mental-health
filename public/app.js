@@ -13,8 +13,121 @@ import {
   BOUNDARY_SCRIPTS,
   createStarterState
 } from './data.js';
+import { initSafetyShield } from './safety-shield.js';
+import { mountSafetyFeatures } from './safety-features.js';
 
 const STORAGE_KEY = 'solace_womens_mental_health_v1';
+const VALID_LIFE_STAGES = new Set(['cycle', 'perimenopause', 'postpartum', 'general']);
+const VALID_NERVOUS_STATES = new Set(['regulated', 'tender', 'activated', 'overwhelmed', 'depleted']);
+const VALID_PHASES = new Set(Object.keys(PHASE_LABELS));
+const VALID_BUCKETS = new Set(['today', 'wait', 'delegate', 'letgo']);
+
+function createEmptyState() {
+  return {
+    lifeStage: 'cycle',
+    checkins: [],
+    rhythmLogs: [],
+    journal: [],
+    mentalLoad: [],
+    carePlan: { signals: '', anchors: '', people: '', professionals: '' }
+  };
+}
+
+function isValidIsoDate(val) {
+  return typeof val === 'string' && !Number.isNaN(new Date(val).getTime());
+}
+
+function sanitizeImportedState(parsed, { requireRecognizedKey = false } = {}) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Invalid backup structure');
+  }
+
+  const recognizedKeys = ['lifeStage', 'checkins', 'rhythmLogs', 'journal', 'mentalLoad', 'carePlan'];
+  if (requireRecognizedKey && !recognizedKeys.some((k) => Object.prototype.hasOwnProperty.call(parsed, k))) {
+    throw new Error('File does not appear to be a Solace backup');
+  }
+
+  const lifeStage = VALID_LIFE_STAGES.has(parsed.lifeStage) ? parsed.lifeStage : 'cycle';
+
+  const checkins = Array.isArray(parsed.checkins)
+    ? parsed.checkins
+        .filter((item) => item && typeof item === 'object')
+        .map((item) => ({
+          id: typeof item.id === 'string' && item.id.trim() ? item.id.slice(0, 64) : uid('chk'),
+          createdAt: isValidIsoDate(item.createdAt) ? item.createdAt : new Date().toISOString(),
+          moods: Array.isArray(item.moods)
+            ? item.moods.filter((m) => typeof m === 'string' && m.trim()).slice(0, 20)
+            : ['Grounded'],
+          energy: Math.max(1, Math.min(5, Math.round(Number(item.energy) || 3))),
+          nervousState: VALID_NERVOUS_STATES.has(item.nervousState) ? item.nervousState : 'regulated',
+          phase: VALID_PHASES.has(item.phase) ? item.phase : 'general',
+          note: typeof item.note === 'string' ? item.note.slice(0, 300) : ''
+        }))
+    : [];
+
+  const rhythmLogs = Array.isArray(parsed.rhythmLogs)
+    ? parsed.rhythmLogs
+        .filter((item) => item && typeof item === 'object')
+        .map((item) => ({
+          id: typeof item.id === 'string' && item.id.trim() ? item.id.slice(0, 64) : uid('rhy'),
+          createdAt: isValidIsoDate(item.createdAt) ? item.createdAt : new Date().toISOString(),
+          phase: VALID_PHASES.has(item.phase) ? item.phase : 'general',
+          signals: Array.isArray(item.signals)
+            ? item.signals.filter((s) => typeof s === 'string' && s.trim()).slice(0, 20)
+            : ['General observation'],
+          note: typeof item.note === 'string' ? item.note.slice(0, 1000) : ''
+        }))
+    : [];
+
+  const journal = Array.isArray(parsed.journal)
+    ? parsed.journal
+        .filter((item) => item && typeof item === 'object')
+        .map((item) => {
+          const base = {
+            id: typeof item.id === 'string' && item.id.trim() ? item.id.slice(0, 64) : uid('jrn'),
+            type: item.type === 'reframe' ? 'reframe' : 'reflection',
+            createdAt: isValidIsoDate(item.createdAt) ? item.createdAt : new Date().toISOString(),
+            theme: typeof item.theme === 'string' ? item.theme.slice(0, 120) : 'Reflection'
+          };
+          if (base.type === 'reframe') {
+            return {
+              ...base,
+              heavy: typeof item.heavy === 'string' ? item.heavy.slice(0, 2000) : '',
+              traps: Array.isArray(item.traps)
+                ? item.traps.filter((t) => typeof t === 'string' && t.trim()).slice(0, 12)
+                : [],
+              kind: typeof item.kind === 'string' ? item.kind.slice(0, 2000) : ''
+            };
+          }
+          return {
+            ...base,
+            prompt: typeof item.prompt === 'string' ? item.prompt.slice(0, 500) : '',
+            body: typeof item.body === 'string' ? item.body.slice(0, 5000) : ''
+          };
+        })
+    : [];
+
+  const mentalLoad = Array.isArray(parsed.mentalLoad)
+    ? parsed.mentalLoad
+        .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim())
+        .map((item) => ({
+          id: typeof item.id === 'string' && item.id.trim() ? item.id.slice(0, 64) : uid('ml'),
+          text: item.text.trim().slice(0, 300),
+          bucket: VALID_BUCKETS.has(item.bucket) ? item.bucket : 'today',
+          done: Boolean(item.done)
+        }))
+    : [];
+
+  const rawCp = parsed.carePlan && typeof parsed.carePlan === 'object' ? parsed.carePlan : {};
+  const carePlan = {
+    signals: typeof rawCp.signals === 'string' ? rawCp.signals.slice(0, 2000) : '',
+    anchors: typeof rawCp.anchors === 'string' ? rawCp.anchors.slice(0, 2000) : '',
+    people: typeof rawCp.people === 'string' ? rawCp.people.slice(0, 2000) : '',
+    professionals: typeof rawCp.professionals === 'string' ? rawCp.professionals.slice(0, 2000) : ''
+  };
+
+  return { lifeStage, checkins, rhythmLogs, journal, mentalLoad, carePlan };
+}
 
 // State Management
 function loadState() {
@@ -26,20 +139,15 @@ function loadState() {
       return seeded;
     }
     const parsed = JSON.parse(raw);
-    return {
-      lifeStage: parsed.lifeStage || 'cycle',
-      checkins: Array.isArray(parsed.checkins) ? parsed.checkins : [],
-      rhythmLogs: Array.isArray(parsed.rhythmLogs) ? parsed.rhythmLogs : [],
-      journal: Array.isArray(parsed.journal) ? parsed.journal : [],
-      mentalLoad: Array.isArray(parsed.mentalLoad) ? parsed.mentalLoad : [],
-      carePlan: parsed.carePlan || { signals: '', anchors: '', people: '', professionals: '' }
-    };
+    return sanitizeImportedState(parsed);
   } catch {
     return createStarterState();
   }
 }
 
 let state = loadState();
+let safetyShield = null;
+let safetyFeaturesApi = null;
 
 function saveState() {
   try {
@@ -63,13 +171,15 @@ let activeScriptFilter = 'All';
 // Breathing pacer state
 let currentPatternKey = 'sigh';
 let breathRunning = false;
+let breathPaused = false;
 let breathStepIdx = 0;
 let breathSecondsLeft = 0;
 let breathCycles = 0;
 let breathIntervalId = null;
 
-// Focus restoration for modals
+// Focus restoration & trapping for modals
 let lastFocusedBeforeModal = null;
+let activeModalEl = null;
 
 // Helpers
 function uid(prefix) {
@@ -98,7 +208,19 @@ function formatDateTime(iso) {
 }
 
 let toastTimer = null;
+function hideToast() {
+  clearTimeout(toastTimer);
+  toastTimer = null;
+  const toast = document.getElementById('toast');
+  if (toast) {
+    toast.hidden = true;
+    toast.textContent = '';
+  }
+}
+
 function showToast(message) {
+  const veil = document.getElementById('privacy-veil');
+  if (veil && !veil.hidden) return;
   const toast = document.getElementById('toast');
   if (!toast) return;
   toast.textContent = message;
@@ -106,7 +228,17 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.hidden = true;
+    toast.textContent = '';
   }, 3000);
+}
+
+function announce(message) {
+  const el = document.getElementById('sr-announcer');
+  if (!el || !message) return;
+  el.textContent = '';
+  requestAnimationFrame(() => {
+    el.textContent = String(message);
+  });
 }
 
 // Navigation & Greeting
@@ -142,13 +274,13 @@ function initHeaderAndGreeting() {
   });
 }
 
-function switchView(viewName, { updateHash = true } = {}) {
+function switchView(viewName, { updateHash = true, scrollTop = true } = {}) {
   const validViews = ['home', 'breathe', 'rhythm', 'reflect', 'boundaries', 'support'];
   const target = validViews.includes(viewName) ? viewName : 'home';
   activeView = target;
 
   if (target !== 'breathe' && breathRunning) {
-    stopBreathing();
+    pauseBreathing();
   }
 
   document.querySelectorAll('.view').forEach((section) => {
@@ -171,12 +303,41 @@ function switchView(viewName, { updateHash = true } = {}) {
     history.replaceState(null, '', `#${target}`);
   }
 
+  const activeSection = document.getElementById(`view-${target}`);
+  const heading = activeSection?.querySelector('h1');
+  if (heading?.textContent) {
+    announce(`Switched to ${heading.textContent.trim()}`);
+  }
+
   const main = document.getElementById('main-content');
-  if (main) {
+  if (main && scrollTop) {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     main.scrollTop = 0;
+  }
+}
+
+function navigateTo(viewName, targetSelectorOrOpts) {
+  const targetSelector =
+    typeof targetSelectorOrOpts === 'string'
+      ? targetSelectorOrOpts
+      : targetSelectorOrOpts?.targetSelector || targetSelectorOrOpts?.focusSelector || '';
+
+  switchView(viewName, { scrollTop: !targetSelector });
+
+  if (targetSelector) {
+    requestAnimationFrame(() => {
+      const targetEl = document.querySelector(targetSelector);
+      if (targetEl) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        if (!targetEl.hasAttribute('tabindex')) {
+          targetEl.setAttribute('tabindex', '-1');
+        }
+        targetEl.focus({ preventScroll: true });
+      }
+    });
   }
 }
 
@@ -198,6 +359,16 @@ function initNavigation() {
 // ==========================================
 // MODULE 1: TODAY / EMOTIONAL CHECK-IN
 // ==========================================
+function syncMoodChips() {
+  const grid = document.getElementById('mood-chip-grid');
+  if (!grid) return;
+  grid.querySelectorAll('.chip').forEach((btn) => {
+    const selected = selectedMoods.has(btn.dataset.mood);
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+}
+
 function renderMoodChips() {
   const grid = document.getElementById('mood-chip-grid');
   if (!grid) return;
@@ -214,7 +385,7 @@ function renderMoodChips() {
       } else {
         selectedMoods.add(m);
       }
-      renderMoodChips();
+      syncMoodChips();
     });
   });
 }
@@ -251,25 +422,26 @@ function renderDashboardAnalytics() {
         const y = 92 - barH;
         const fill =
           entry.nervousState === 'activated' || entry.nervousState === 'overwhelmed'
-            ? '#9E472D'
+            ? 'var(--terracotta)'
             : entry.nervousState === 'depleted'
-              ? '#644163'
-              : '#2B5340';
+              ? 'var(--plum)'
+              : 'var(--sage)';
         const label = formatShortDate(entry.createdAt);
+        const moodsList = Array.isArray(entry.moods) ? entry.moods.join(', ') : '';
         return `
           <g>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="7" fill="${fill}" fill-opacity="0.88">
-              <title>${escapeHtml(label)}: Energy ${energy}/5 (${escapeHtml(entry.moods.join(', '))})</title>
+              <title>${escapeHtml(label)}: Energy ${energy}/5 (${escapeHtml(moodsList)})</title>
             </rect>
-            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2722">${energy}</text>
-            <text x="${(x + barW / 2).toFixed(1)}" y="114" text-anchor="middle" font-size="10" fill="#4B5650">${escapeHtml(label)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${energy}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="114" text-anchor="middle" font-size="10" fill="var(--text-muted)">${escapeHtml(label)}</text>
           </g>
         `;
       }).join('');
 
       chartBox.innerHTML = `
         <svg viewBox="0 0 ${width} ${height}" width="100%" height="128" role="img" aria-label="Energy levels across your last ${recent.length} check-ins">
-          <line x1="16" y1="92" x2="${width - 16}" y2="92" stroke="#DDD4C7" stroke-width="1"/>
+          <line x1="16" y1="92" x2="${width - 16}" y2="92" stroke="var(--border)" stroke-width="1"/>
           ${bars}
         </svg>
       `;
@@ -289,7 +461,8 @@ function renderDashboardAnalytics() {
     } else if (latest.phase === 'luteal' || latest.phase === 'perimenopause' || latest.phase === 'postpartum') {
       insightEl.innerHTML = `<strong>Hormonal lens:</strong> You logged a <em>${escapeHtml(PHASE_LABELS[latest.phase])}</em> window. Extra sensitivity or lower stamina during this transition is real biology—be extra kind to yourself.`;
     } else {
-      const avg = (state.checkins.slice(0, 7).reduce((s, c) => s + (Number(c.energy) || 3), 0) / Math.min(state.checkins.length, 7)).toFixed(1);
+      const recentSeven = sortedDesc.slice(0, 7);
+      const avg = (recentSeven.reduce((s, c) => s + (Number(c.energy) || 3), 0) / Math.max(recentSeven.length, 1)).toFixed(1);
       insightEl.innerHTML = `<strong>Pattern note:</strong> Your recent average energy is <strong>${avg} / 5</strong>. Notice which small habits helped you feel steadier on your calmer days.`;
     }
   }
@@ -356,7 +529,7 @@ function initCheckinForm() {
 // ==========================================
 // MODULE 2: BREATHE & GROUND
 // ==========================================
-function updateBreathUI(cue, timer, cls, guidanceText) {
+function updateBreathUI(cue, timer, cls, guidanceText, durationSec = null) {
   const orb = document.getElementById('breath-orb');
   const cueEl = document.getElementById('breath-cue');
   const timerEl = document.getElementById('breath-timer');
@@ -364,6 +537,11 @@ function updateBreathUI(cue, timer, cls, guidanceText) {
   const badge = document.getElementById('breath-cycle-badge');
 
   if (orb) {
+    if (durationSec !== null) {
+      orb.style.setProperty('--orb-dur', `${Math.max(0.2, durationSec)}s`);
+    } else if (!cls) {
+      orb.style.removeProperty('--orb-dur');
+    }
     orb.classList.remove('phase-inhale', 'phase-inhale2', 'phase-hold', 'phase-exhale');
     if (cls) orb.classList.add(cls);
   }
@@ -373,29 +551,55 @@ function updateBreathUI(cue, timer, cls, guidanceText) {
   if (badge) badge.textContent = `${breathCycles} ${breathCycles === 1 ? 'cycle' : 'cycles'} completed`;
 }
 
+function pauseBreathing() {
+  if (!breathRunning) return;
+  breathRunning = false;
+  breathPaused = true;
+  clearInterval(breathIntervalId);
+  breathIntervalId = null;
+  const toggleBtn = document.getElementById('btn-breath-toggle');
+  if (toggleBtn) toggleBtn.textContent = 'Resume Breathing';
+  const pattern = BREATH_PATTERNS[currentPatternKey];
+  const step = pattern?.steps[breathStepIdx];
+  updateBreathUI(
+    'Paused',
+    breathSecondsLeft > 0 ? `${breathSecondsLeft}s left` : 'Take your time',
+    step?.cls || '',
+    'Paused — resume whenever you are ready.'
+  );
+}
+
 function stopBreathing() {
   breathRunning = false;
+  breathPaused = false;
+  breathStepIdx = 0;
+  breathSecondsLeft = 0;
   clearInterval(breathIntervalId);
   breathIntervalId = null;
   const toggleBtn = document.getElementById('btn-breath-toggle');
   if (toggleBtn) toggleBtn.textContent = 'Start Breathing';
 }
 
-function runBreathStep() {
+function runBreathStep(secondsOverride = null) {
   const pattern = BREATH_PATTERNS[currentPatternKey];
   const step = pattern.steps[breathStepIdx];
-  breathSecondsLeft = step.seconds;
-  updateBreathUI(step.cue, `${breathSecondsLeft}s`, step.cls, step.note);
+  const dur = secondsOverride !== null ? secondsOverride : step.seconds;
+  breathSecondsLeft = dur;
+  updateBreathUI(step.cue, `${breathSecondsLeft}s`, step.cls, step.note, dur);
 }
 
 function startBreathing() {
   if (breathRunning) return;
+  const resuming = breathPaused && breathSecondsLeft > 0;
   breathRunning = true;
-  breathStepIdx = 0;
+  breathPaused = false;
+  if (!resuming) {
+    breathStepIdx = 0;
+  }
   const toggleBtn = document.getElementById('btn-breath-toggle');
   if (toggleBtn) toggleBtn.textContent = 'Pause Breathing';
 
-  runBreathStep();
+  runBreathStep(resuming ? breathSecondsLeft : null);
 
   breathIntervalId = setInterval(() => {
     breathSecondsLeft -= 1;
@@ -432,8 +636,7 @@ function initBreatheAndGround() {
 
   document.getElementById('btn-breath-toggle')?.addEventListener('click', () => {
     if (breathRunning) {
-      stopBreathing();
-      updateBreathUI('Paused', 'Take your time', '');
+      pauseBreathing();
     } else {
       startBreathing();
     }
@@ -509,6 +712,16 @@ function initBreatheAndGround() {
 // ==========================================
 // MODULE 3: CYCLE, HORMONES & RHYTHM
 // ==========================================
+function syncSymptomChips() {
+  const grid = document.getElementById('symptom-chip-grid');
+  if (!grid) return;
+  grid.querySelectorAll('.chip').forEach((btn) => {
+    const selected = selectedSymptoms.has(btn.dataset.symptom);
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+}
+
 function renderSymptomChips() {
   const grid = document.getElementById('symptom-chip-grid');
   if (!grid) return;
@@ -522,31 +735,25 @@ function renderSymptomChips() {
       const s = btn.dataset.symptom;
       if (selectedSymptoms.has(s)) selectedSymptoms.delete(s);
       else selectedSymptoms.add(s);
-      renderSymptomChips();
+      syncSymptomChips();
     });
   });
 }
 
-function renderPhaseGuide() {
+function updatePhaseGuidePanel() {
   const tabsWrap = document.getElementById('phase-guide-tabs');
   const panel = document.getElementById('phase-guide-content');
   if (!tabsWrap || !panel) return;
 
-  const keys = Object.keys(PHASE_GUIDES);
-  tabsWrap.innerHTML = keys.map((k) => {
-    const g = PHASE_GUIDES[k];
-    const isSelected = k === activePhaseGuide;
-    return `<button type="button" role="tab" aria-selected="${isSelected}" class="chip chip-plum ${isSelected ? 'is-selected' : ''}" data-guide="${k}">${escapeHtml(g.label)}</button>`;
-  }).join('');
-
   tabsWrap.querySelectorAll('[data-guide]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePhaseGuide = btn.dataset.guide;
-      renderPhaseGuide();
-    });
+    const isSelected = btn.dataset.guide === activePhaseGuide;
+    btn.classList.toggle('is-selected', isSelected);
+    btn.setAttribute('aria-selected', String(isSelected));
+    btn.setAttribute('tabindex', isSelected ? '0' : '-1');
   });
 
   const current = PHASE_GUIDES[activePhaseGuide] || PHASE_GUIDES.general;
+  panel.setAttribute('aria-labelledby', `phase-tab-${activePhaseGuide}`);
   panel.innerHTML = `
     <div>
       <span class="pill pill-plum">${escapeHtml(current.badge)}</span>
@@ -560,6 +767,73 @@ function renderPhaseGuide() {
       </ul>
     </div>
   `;
+}
+
+function renderPhaseGuide() {
+  const tabsWrap = document.getElementById('phase-guide-tabs');
+  const panel = document.getElementById('phase-guide-content');
+  if (!tabsWrap || !panel) return;
+
+  const keys = Object.keys(PHASE_GUIDES);
+  if (!tabsWrap.dataset.initialized) {
+    tabsWrap.innerHTML = keys.map((k) => {
+      const g = PHASE_GUIDES[k];
+      const isSelected = k === activePhaseGuide;
+      return `<button type="button" role="tab" id="phase-tab-${k}" aria-controls="phase-guide-content" aria-selected="${isSelected}" tabindex="${isSelected ? '0' : '-1'}" class="chip chip-plum ${isSelected ? 'is-selected' : ''}" data-guide="${k}">${escapeHtml(g.label)}</button>`;
+    }).join('');
+
+    const tabButtons = Array.from(tabsWrap.querySelectorAll('[data-guide]'));
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activePhaseGuide = btn.dataset.guide;
+        updatePhaseGuidePanel();
+      });
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const nextBtn = tabButtons[nextIdx];
+          activePhaseGuide = nextBtn.dataset.guide;
+          updatePhaseGuidePanel();
+          nextBtn.focus();
+        }
+      });
+    });
+    tabsWrap.dataset.initialized = 'true';
+  }
+
+  updatePhaseGuidePanel();
+}
+
+function defaultPhaseForLifeStage(stage) {
+  if (stage === 'perimenopause') return 'perimenopause';
+  if (stage === 'postpartum') return 'postpartum';
+  if (stage === 'general') return 'general';
+  return 'luteal';
+}
+
+function syncLifeStageUI(stage) {
+  const resolved = VALID_LIFE_STAGES.has(stage) ? stage : 'cycle';
+  document.querySelectorAll('#life-stage-selector .seg-btn').forEach((btn) => {
+    const selected = btn.dataset.stage === resolved;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+
+  const mappedPhase = defaultPhaseForLifeStage(resolved);
+  activePhaseGuide = mappedPhase;
+
+  const rhythmSelect = document.getElementById('rhythm-phase-select');
+  if (rhythmSelect) rhythmSelect.value = mappedPhase;
+
+  const checkinPhase = document.getElementById('checkin-phase');
+  if (checkinPhase) checkinPhase.value = resolved === 'general' ? 'general' : mappedPhase;
+
+  renderPhaseGuide();
 }
 
 function renderRhythmHistory() {
@@ -619,43 +893,17 @@ function buildVisitSummaryText() {
 }
 
 function initRhythmModule() {
-  // Life stage preference selector
   const stageBtns = document.querySelectorAll('#life-stage-selector .seg-btn');
-  const syncStageButtons = () => {
-    stageBtns.forEach((btn) => {
-      const selected = btn.dataset.stage === state.lifeStage;
-      btn.classList.toggle('is-selected', selected);
-      btn.setAttribute('aria-pressed', String(selected));
-    });
-  };
-  syncStageButtons();
-
   stageBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       state.lifeStage = btn.dataset.stage;
       saveState();
-      syncStageButtons();
-
-      const phaseSelect = document.getElementById('rhythm-phase-select');
-      if (state.lifeStage === 'perimenopause') {
-        activePhaseGuide = 'perimenopause';
-        if (phaseSelect) phaseSelect.value = 'perimenopause';
-      } else if (state.lifeStage === 'postpartum') {
-        activePhaseGuide = 'postpartum';
-        if (phaseSelect) phaseSelect.value = 'postpartum';
-      } else if (state.lifeStage === 'general') {
-        activePhaseGuide = 'general';
-        if (phaseSelect) phaseSelect.value = 'general';
-      } else {
-        activePhaseGuide = 'luteal';
-        if (phaseSelect) phaseSelect.value = 'luteal';
-      }
-      renderPhaseGuide();
+      syncLifeStageUI(state.lifeStage);
     });
   });
 
   renderSymptomChips();
-  renderPhaseGuide();
+  syncLifeStageUI(state.lifeStage);
   renderRhythmHistory();
 
   document.getElementById('rhythm-form')?.addEventListener('submit', (e) => {
@@ -674,7 +922,7 @@ function initRhythmModule() {
     saveState();
 
     selectedSymptoms.clear();
-    renderSymptomChips();
+    syncSymptomChips();
     renderRhythmHistory();
     document.getElementById('rhythm-support-note').value = '';
     const feedback = document.getElementById('rhythm-feedback');
@@ -697,6 +945,16 @@ function initRhythmModule() {
 // ==========================================
 // MODULE 4: JOURNAL & CBT REFRAMING
 // ==========================================
+function syncPromptThemes() {
+  const row = document.getElementById('prompt-theme-row');
+  if (!row) return;
+  row.querySelectorAll('[data-theme]').forEach((btn) => {
+    const selected = btn.dataset.theme === activePromptTheme;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+}
+
 function renderPromptThemes() {
   const row = document.getElementById('prompt-theme-row');
   if (!row) return;
@@ -709,7 +967,7 @@ function renderPromptThemes() {
     btn.addEventListener('click', () => {
       activePromptTheme = btn.dataset.theme;
       activePromptIdx = 0;
-      renderPromptThemes();
+      syncPromptThemes();
       renderActivePrompt();
     });
   });
@@ -721,6 +979,16 @@ function renderActivePrompt() {
   if (promptEl) {
     promptEl.textContent = theme.prompts[activePromptIdx % theme.prompts.length];
   }
+}
+
+function syncDistortionChips() {
+  const grid = document.getElementById('distortion-chip-grid');
+  if (!grid) return;
+  grid.querySelectorAll('.chip').forEach((btn) => {
+    const selected = selectedTraps.has(btn.dataset.trap);
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
 }
 
 function renderDistortionChips() {
@@ -736,7 +1004,7 @@ function renderDistortionChips() {
       const t = btn.dataset.trap;
       if (selectedTraps.has(t)) selectedTraps.delete(t);
       else selectedTraps.add(t);
-      renderDistortionChips();
+      syncDistortionChips();
     });
   });
 }
@@ -861,7 +1129,7 @@ function initReflectModule() {
     heavyEl.value = '';
     kindEl.value = '';
     selectedTraps.clear();
-    renderDistortionChips();
+    syncDistortionChips();
     renderJournalArchive(document.getElementById('journal-search')?.value || '');
     const fb = document.getElementById('reframe-feedback');
     if (fb) fb.textContent = 'Compassionate reframe saved.';
@@ -955,23 +1223,39 @@ function renderMentalLoadBoard() {
   });
 }
 
+function syncScriptFilterButtons() {
+  const filterRow = document.getElementById('script-filter-row');
+  if (!filterRow) return;
+  filterRow.querySelectorAll('[data-script-cat]').forEach((btn) => {
+    const selected = btn.dataset.scriptCat === activeScriptFilter;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
+}
+
 function renderBoundaryScripts() {
   const filterRow = document.getElementById('script-filter-row');
   const grid = document.getElementById('boundary-scripts-grid');
   if (!filterRow || !grid) return;
 
-  const categories = ['All', 'Work', 'Home & Load', 'Social', 'Family', 'Healthcare'];
-  filterRow.innerHTML = categories.map((cat) => {
-    const selected = cat === activeScriptFilter;
-    return `<button type="button" class="seg-btn ${selected ? 'is-selected' : ''}" data-script-cat="${escapeHtml(cat)}" aria-pressed="${selected}">${escapeHtml(cat)}</button>`;
-  }).join('');
+  if (!filterRow.dataset.initialized) {
+    const categories = ['All', 'Work', 'Home & Load', 'Social', 'Family', 'Healthcare'];
+    filterRow.innerHTML = categories.map((cat) => {
+      const selected = cat === activeScriptFilter;
+      return `<button type="button" class="seg-btn ${selected ? 'is-selected' : ''}" data-script-cat="${escapeHtml(cat)}" aria-pressed="${selected}">${escapeHtml(cat)}</button>`;
+    }).join('');
 
-  filterRow.querySelectorAll('[data-script-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeScriptFilter = btn.dataset.scriptCat;
-      renderBoundaryScripts();
+    filterRow.querySelectorAll('[data-script-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeScriptFilter = btn.dataset.scriptCat;
+        syncScriptFilterButtons();
+        renderBoundaryScripts();
+      });
     });
-  });
+    filterRow.dataset.initialized = 'true';
+  } else {
+    syncScriptFilterButtons();
+  }
 
   const filtered = activeScriptFilter === 'All'
     ? BOUNDARY_SCRIPTS
@@ -1079,43 +1363,122 @@ function initCarePlanModule() {
 // ==========================================
 // PRIVACY VEIL & DATA MODAL (ACCESSIBLE DIALOGS)
 // ==========================================
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])'
+].join(', ');
+
+function getFocusableElements(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) => !el.closest('[hidden]') && el.offsetParent !== null
+  );
+}
+
+function setBackgroundInert(isInert) {
+  document.querySelectorAll('.app-shell, .mobile-nav').forEach((node) => {
+    if ('inert' in node) {
+      node.inert = isInert;
+    }
+    if (isInert) {
+      node.setAttribute('aria-hidden', 'true');
+    } else {
+      node.removeAttribute('aria-hidden');
+    }
+  });
+}
+
+function handleModalFocusTrap(e) {
+  if (e.key !== 'Tab' || !activeModalEl || activeModalEl.hidden) return;
+  const focusables = getFocusableElements(activeModalEl);
+  if (focusables.length === 0) return;
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === first || !activeModalEl.contains(document.activeElement)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (document.activeElement === last || !activeModalEl.contains(document.activeElement)) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function openDialog(el, focusTarget) {
+  if (!el || !el.hidden) return;
   lastFocusedBeforeModal = document.activeElement;
+  activeModalEl = el;
   el.hidden = false;
-  focusTarget?.focus();
+  setBackgroundInert(true);
+  document.addEventListener('keydown', handleModalFocusTrap);
+  const target = focusTarget || getFocusableElements(el)[0];
+  target?.focus();
 }
 
 function closeDialog(el) {
+  if (!el || el.hidden) return;
   el.hidden = true;
+  if (activeModalEl === el) {
+    activeModalEl = null;
+  }
+  document.removeEventListener('keydown', handleModalFocusTrap);
+  setBackgroundInert(false);
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
     lastFocusedBeforeModal.focus();
   }
+  lastFocusedBeforeModal = null;
+}
+
+function resetEraseConfirmation() {
+  const panel = document.getElementById('erase-confirm-panel');
+  const trigger = document.getElementById('btn-clear-all-data');
+  if (panel) panel.hidden = true;
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
 }
 
 function initPrivacyAndDataControls() {
   const veil = document.getElementById('privacy-veil');
-  const closeVeilBtn = document.getElementById('btn-close-privacy-veil');
-  const openVeil = () => openDialog(veil, closeVeilBtn);
-
-  document.getElementById('btn-open-privacy-screen')?.addEventListener('click', openVeil);
-  document.getElementById('btn-mobile-privacy')?.addEventListener('click', openVeil);
-  closeVeilBtn?.addEventListener('click', () => closeDialog(veil));
-
   const dataModal = document.getElementById('data-modal');
   const closeDataBtn = document.getElementById('btn-close-data-modal');
 
-  document.getElementById('btn-open-data-modal')?.addEventListener('click', () => {
+  const openDataModal = () => {
+    resetEraseConfirmation();
     openDialog(dataModal, closeDataBtn);
-  });
-  closeDataBtn?.addEventListener('click', () => closeDialog(dataModal));
-  dataModal?.addEventListener('click', (e) => {
-    if (e.target === dataModal) closeDialog(dataModal);
+  };
+
+  document.querySelectorAll('[data-open-privacy]').forEach((btn) => {
+    btn.addEventListener('click', openDataModal);
   });
 
+  closeDataBtn?.addEventListener('click', () => {
+    resetEraseConfirmation();
+    closeDialog(dataModal);
+  });
+  dataModal?.addEventListener('click', (e) => {
+    if (e.target === dataModal) {
+      resetEraseConfirmation();
+      closeDialog(dataModal);
+    }
+  });
+
+  document.getElementById('btn-jump-digital-hygiene')?.addEventListener('click', () => {
+    resetEraseConfirmation();
+    closeDialog(dataModal);
+    safetyFeaturesApi?.openSupportTab?.('hygiene');
+    navigateTo('support', '#solace-safety-hub');
+  });
+
+  // Escape closes #data-modal ONLY (safety-shield.js handles Escape for #privacy-veil, NEVER Quick Exit)
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (veil && !veil.hidden) closeDialog(veil);
-      if (dataModal && !dataModal.hidden) closeDialog(dataModal);
+    if (e.key === 'Escape' && dataModal && !dataModal.hidden) {
+      resetEraseConfirmation();
+      closeDialog(dataModal);
     }
   });
 
@@ -1124,6 +1487,7 @@ function initPrivacyAndDataControls() {
     downloadTextFile(filename, JSON.stringify(state, null, 2), 'application/json');
     const fb = document.getElementById('data-modal-feedback');
     if (fb) fb.textContent = 'Backup downloaded.';
+    announce('Backup downloaded');
   });
 
   document.getElementById('input-import-json')?.addEventListener('change', async (e) => {
@@ -1132,20 +1496,13 @@ function initPrivacyAndDataControls() {
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid format');
-      state = {
-        lifeStage: parsed.lifeStage || 'cycle',
-        checkins: Array.isArray(parsed.checkins) ? parsed.checkins : [],
-        rhythmLogs: Array.isArray(parsed.rhythmLogs) ? parsed.rhythmLogs : [],
-        journal: Array.isArray(parsed.journal) ? parsed.journal : [],
-        mentalLoad: Array.isArray(parsed.mentalLoad) ? parsed.mentalLoad : [],
-        carePlan: parsed.carePlan || { signals: '', anchors: '', people: '', professionals: '' }
-      };
+      state = sanitizeImportedState(parsed, { requireRecognizedKey: true });
       saveState();
       refreshAllViews();
       const fb = document.getElementById('data-modal-feedback');
       if (fb) fb.textContent = 'Backup restored successfully.';
       showToast('Backup restored');
+      announce('Backup restored successfully');
     } catch {
       const fb = document.getElementById('data-modal-feedback');
       if (fb) fb.textContent = 'Could not read that JSON file. Please choose a valid Solace backup.';
@@ -1153,33 +1510,112 @@ function initPrivacyAndDataControls() {
     e.target.value = '';
   });
 
-  document.getElementById('btn-clear-all-data')?.addEventListener('click', () => {
-    localStorage.removeItem(STORAGE_KEY);
-    state = {
-      lifeStage: 'cycle',
-      checkins: [],
-      rhythmLogs: [],
-      journal: [],
-      mentalLoad: [],
-      carePlan: { signals: '', anchors: '', people: '', professionals: '' }
-    };
-    saveState();
-    refreshAllViews();
+  // Two-step confirmed local erase + Erase & Quick Exit
+  const clearBtn = document.getElementById('btn-clear-all-data');
+  const confirmPanel = document.getElementById('erase-confirm-panel');
+  const cancelEraseBtn = document.getElementById('btn-cancel-erase');
+  const confirmEraseBtn = document.getElementById('btn-confirm-erase');
+  const confirmEraseExitBtn = document.getElementById('btn-confirm-erase-exit');
+
+  clearBtn?.addEventListener('click', () => {
+    if (!confirmPanel) return;
+    const isOpening = confirmPanel.hidden;
+    confirmPanel.hidden = !isOpening;
+    clearBtn.setAttribute('aria-expanded', String(isOpening));
+    if (isOpening) {
+      cancelEraseBtn?.focus();
+    }
+  });
+
+  cancelEraseBtn?.addEventListener('click', () => {
+    resetEraseConfirmation();
+    clearBtn?.focus();
+  });
+
+  confirmEraseBtn?.addEventListener('click', async () => {
+    resetEraseConfirmation();
+    if (safetyShield?.executeSafeWipe) {
+      await safetyShield.executeSafeWipe({ andExit: false });
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createEmptyState();
+      refreshAllViews();
+      showToast('All local data erased');
+      announce('All local data erased');
+    }
     const fb = document.getElementById('data-modal-feedback');
-    if (fb) fb.textContent = 'All local entries have been cleared.';
-    showToast('All local data erased');
+    if (fb) fb.textContent = 'All local entries and safety logs have been erased from this browser.';
+  });
+
+  confirmEraseExitBtn?.addEventListener('click', async () => {
+    resetEraseConfirmation();
+    if (safetyShield?.executeSafeWipe) {
+      await safetyShield.executeSafeWipe({ andExit: true });
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createEmptyState();
+      window.location.replace('https://www.weather.gov');
+    }
   });
 }
 
 function refreshAllViews() {
   renderDashboardAnalytics();
+  syncLifeStageUI(state.lifeStage);
   renderRhythmHistory();
-  renderJournalArchive();
+  renderJournalArchive(document.getElementById('journal-search')?.value || '');
   renderMentalLoadBoard();
   const cpFields = ['signals', 'anchors', 'people', 'professionals'];
   cpFields.forEach((k) => {
     const el = document.getElementById(`cp-${k}`);
     if (el) el.value = state.carePlan[k] || '';
+  });
+}
+
+function mountSafetySuite() {
+  safetyShield = initSafetyShield({
+    onBeforeHide: () => {
+      hideToast();
+      const announcer = document.getElementById('sr-announcer');
+      if (announcer) announcer.textContent = '';
+      if (breathRunning) {
+        pauseBreathing();
+      }
+      const dataModal = document.getElementById('data-modal');
+      if (dataModal && !dataModal.hidden) {
+        resetEraseConfirmation();
+        closeDialog(dataModal);
+      }
+      const veil = document.getElementById('privacy-veil');
+      if (veil) {
+        setBackgroundInert(true);
+      }
+    },
+    onAfterRestore: () => {
+      setBackgroundInert(false);
+    },
+    onWipeComplete: () => {
+      state = createEmptyState();
+      refreshAllViews();
+      safetyFeaturesApi?.resetAll?.();
+    },
+    announce,
+    showToast
+  });
+
+  safetyFeaturesApi = mountSafetyFeatures({
+    containers: {
+      todayArmor: document.getElementById('solace-armor-checkin'),
+      breatheAcute: document.getElementById('solace-acute-reset'),
+      journalVault: document.getElementById('solace-reality-anchor'),
+      boundariesStudio: document.getElementById('solace-safety-scripts'),
+      supportHub: document.getElementById('solace-safety-hub')
+    },
+    navigateTo,
+    showToast,
+    announce,
+    escapeHtml,
+    getShield: () => safetyShield
   });
 }
 
@@ -1193,3 +1629,4 @@ initReflectModule();
 initBoundariesModule();
 initCarePlanModule();
 initPrivacyAndDataControls();
+mountSafetySuite();
