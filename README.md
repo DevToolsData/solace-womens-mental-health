@@ -33,6 +33,11 @@ Solace is a private, local-first, trauma-informed web application designed for w
 
 Solace runs 100% locally in your browser and sets a strict `Content-Security-Policy` (`connect-src 'none'`) so no data leaves your device. However, **no web page can erase your browser's global history/URL autocomplete or detect/remove device-level spyware or stalkerware**. If someone may inspect or monitor your device, consider using a private/incognito window on a safer device and review the **Safety-Timed Digital Hygiene** checklists inside *Support & Care Plan* before changing shared passwords or location settings.
 
+## Research & Contributor Guidelines
+
+- **Research Foundation:** Read [`docs/DEEP_RESEARCH.md`](./docs/DEEP_RESEARCH.md) for the empirical research synthesis on offline and digital predation, trauma neurobiology, Stage 1 stabilization interventions, safety-by-design UX standards, and verified global support directories that guide Solace.
+- **Contributor & AI Agent Safety Guidelines:** Read [`AGENTS.md`](./AGENTS.md) before modifying code for the repository architecture, non-negotiable privacy/trauma-informed invariants, and verification workflow.
+
 ## Running Locally & Testing
 
 Requires Node.js 18+.
