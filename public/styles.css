@@ -1260,6 +1260,7 @@ textarea {
 
 .bucket-item-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
@@ -1273,6 +1274,7 @@ textarea {
   background: var(--surface-tint);
   font-size: 0.78rem;
   color: var(--text-muted);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1586,6 +1588,12 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .topbar .btn-sm {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
   .pathway-grid,
   .somatic-grid,
   .bucket-grid,

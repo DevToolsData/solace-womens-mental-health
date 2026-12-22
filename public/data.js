@@ -287,13 +287,13 @@ export function createStarterState() {
     lifeStage: 'cycle',
     checkins: [
       {
-        id: 'seed-1',
-        createdAt: new Date(now - day * 2).toISOString(),
-        moods: ['Overwhelmed', 'Exhausted'],
-        energy: 2,
-        nervousState: 'overwhelmed',
-        phase: 'luteal',
-        note: 'Back-to-back meetings and poor sleep; stepped outside for 10 minutes.'
+        id: 'seed-3',
+        createdAt: new Date(now - 3600000 * 3).toISOString(),
+        moods: ['Hopeful', 'Grounded'],
+        energy: 4,
+        nervousState: 'regulated',
+        phase: 'menstrual',
+        note: 'Slower morning with warm tea helped steady my chest.'
       },
       {
         id: 'seed-2',
@@ -305,13 +305,13 @@ export function createStarterState() {
         note: 'Said no to an extra evening errand and went to bed earlier.'
       },
       {
-        id: 'seed-3',
-        createdAt: new Date(now - 3600000 * 3).toISOString(),
-        moods: ['Hopeful', 'Grounded'],
-        energy: 4,
-        nervousState: 'regulated',
-        phase: 'menstrual',
-        note: 'Slower morning with warm tea helped steady my chest.'
+        id: 'seed-1',
+        createdAt: new Date(now - day * 2).toISOString(),
+        moods: ['Overwhelmed', 'Exhausted'],
+        energy: 2,
+        nervousState: 'overwhelmed',
+        phase: 'luteal',
+        note: 'Back-to-back meetings and poor sleep; stepped outside for 10 minutes.'
       }
     ],
     rhythmLogs: [

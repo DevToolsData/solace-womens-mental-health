@@ -173,7 +173,10 @@ function switchView(viewName, { updateHash = true } = {}) {
 
   const main = document.getElementById('main-content');
   if (main) {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    main.scrollTop = 0;
   }
 }
 
@@ -223,9 +226,12 @@ function renderDashboardAnalytics() {
     streakBadge.textContent = `${count} ${count === 1 ? 'check-in' : 'check-ins'}`;
   }
 
-  // 7-day SVG chart
+  // 7-day SVG chart (oldest -> newest left-to-right; list newest-first)
+  const sortedDesc = [...state.checkins].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
   const chartBox = document.getElementById('mood-chart-container');
-  const recent = state.checkins.slice(0, 7).reverse();
+  const recent = sortedDesc.slice(0, 7).reverse();
 
   if (chartBox) {
     if (recent.length === 0) {
@@ -273,7 +279,7 @@ function renderDashboardAnalytics() {
   // Gentle compassionate insight
   const insightEl = document.getElementById('insight-callout');
   if (insightEl) {
-    const latest = state.checkins[0];
+    const latest = sortedDesc[0];
     if (!latest) {
       insightEl.textContent = 'Checking in for 10 seconds a day helps you spot emotional and hormonal patterns with compassion instead of guesswork.';
     } else if (latest.nervousState === 'activated' || latest.nervousState === 'overwhelmed') {
@@ -291,7 +297,7 @@ function renderDashboardAnalytics() {
   // Latest check-in list
   const listEl = document.getElementById('recent-checkins-list');
   if (listEl) {
-    const latestItems = state.checkins.slice(0, 4);
+    const latestItems = sortedDesc.slice(0, 4);
     if (latestItems.length === 0) {
       listEl.innerHTML = '<li class="empty-state">No check-ins logged yet.</li>';
     } else {
